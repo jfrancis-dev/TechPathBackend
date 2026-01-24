@@ -5,7 +5,7 @@ import java.util.List;
 public class CareerCatalog {
 
     public static final List<CareerProfile> ENTRY_LEVEL_CAREERS = List.of(
-            new CareerProfile("IT Support Specialist / Helpdesk", "₱20k–30k","₱15k–28k" ,"Low", "Very High",
+            new CareerProfile("IT Support Specialist / Helpdesk", "₱20k–30k","₱15k–25k" ,"Low", "Very High",
                     List.of("Troubleshooting", "Customer Support", "OS Basics")),
 
             new CareerProfile("Technical Support (BPO / SaaS Support)", "₱22k–35k","₱16k - ₱25k", "Low", "Very High",
