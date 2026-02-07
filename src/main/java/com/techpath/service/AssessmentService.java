@@ -2,7 +2,7 @@ package com.techpath.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.techpath.model.*;
-import com.techpath.repository.SessionRepository;
+import com.techpath.repository.AssessmentRepository;
 import com.techpath.util.CareerCatalog;
 import com.techpath.util.CareerProfile;
 import lombok.RequiredArgsConstructor;
@@ -11,14 +11,15 @@ import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+
 @Service
 @RequiredArgsConstructor
 public class AssessmentService {
 
-    private final SessionRepository sessionRepository;
+    private final AssessmentRepository assessmentRepository;
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final RestTemplate restTemplate = new RestTemplate();
 
@@ -29,10 +30,12 @@ public class AssessmentService {
     private String geminiApiKey;
 
     private static final String GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-
     private static final String GEMINI_URL =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent";
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent";
 
+    /**
+     * Process an assessment, call AI, save the result to MySQL, and return the assessment ID.
+     */
     public String processAssessment(AssessmentRequest request) {
         try {
             String prompt = buildMentorPrompt(request);
@@ -48,55 +51,55 @@ public class AssessmentService {
 
             AnalysisResult result = objectMapper.readValue(aiResponse, AnalysisResult.class);
 
-            // HARD FILTER — never trust AI blindly
+            // HARD FILTER — only allowed careers, add salary & difficulty info
             result.setRecommendations(
-                    result.getRecommendations().stream()
-                            .filter(r -> CareerCatalog.isAllowedCareer(r.getTitle()))
-                            .map(r -> {
-                                CareerProfile profile = CareerCatalog.getByTitle(r.getTitle());
-
-                                r.setAvgSalaryMetro(profile.salaryMetro());
-                                r.setAvgSalaryProvince(profile.salaryProvince());
-                                r.setDifficulty(profile.difficulty());
-
-                                return r;
-                            })
-                            .sorted(Comparator.comparingInt(CareerRecommendation::getMatchPercentage).reversed())
-                            .limit(3)
-                            .collect(Collectors.toList())
+                result.getRecommendations().stream()
+                    .filter(r -> CareerCatalog.isAllowedCareer(r.getTitle()))
+                    .map(r -> {
+                        CareerProfile profile = CareerCatalog.getByTitle(r.getTitle());
+                        r.setAvgSalaryMetro(profile.salaryMetro());
+                        r.setAvgSalaryProvince(profile.salaryProvince());
+                        r.setDifficulty(profile.difficulty());
+                        return r;
+                    })
+                    .sorted(Comparator.comparingInt(CareerRecommendation::getMatchPercentage).reversed())
+                    .limit(3)
+                    .collect(Collectors.toList())
             );
 
-            String sessionId = "tp_" + UUID.randomUUID();
-            sessionRepository.save(new AssessmentSession(
-                    sessionId,
-                    Instant.now(),
-                    request.getProfile(),
-                    result
-            ));
+            // Save to MySQL
+            Assessment assessment = new Assessment();
+            assessment.setUserId(request.getProfile().getUserId()); // link to logged-in user
+            assessment.setAnalysisResult(result);
+            assessment.setCreatedAt(LocalDateTime.now());
 
-            return sessionId;
+            assessmentRepository.save(assessment);
 
+            return assessment.getId().toString(); // return DB id as sessionId
         } catch (Exception e) {
-            throw new RuntimeException("Assessment failed", e);
+            throw new RuntimeException("Assessment processing failed", e);
         }
     }
 
+    /**
+     * Fetch an assessment by its ID.
+     */
     public AnalysisResult getResult(String id) {
-        return sessionRepository.find(id)
-                .orElseThrow(() -> new RuntimeException("Session not found"))
-                .getResult();
+        Long assessmentId = Long.parseLong(id);
+        Assessment assessment = assessmentRepository.findById(assessmentId)
+            .orElseThrow(() -> new RuntimeException("Assessment not found"));
+        return assessment.getAnalysisResult();
     }
 
     /* ---------------- PROMPT ---------------- */
-
     private String buildMentorPrompt(AssessmentRequest request) {
         String answers = request.getAnswers().stream()
-                .map(a -> "Q: " + a.getQuestionText() + " → " + a.getSelectedOptionText())
-                .collect(Collectors.joining("\n"));
+            .map(a -> "Q: " + a.getQuestionText() + " → " + a.getSelectedOptionText())
+            .collect(Collectors.joining("\n"));
 
         String careers = CareerCatalog.ENTRY_LEVEL_CAREERS.stream()
-                .map(c -> "- " + c.title())
-                .collect(Collectors.joining("\n"));
+            .map(c -> "- " + c.title())
+            .collect(Collectors.joining("\n"));
 
         return """
         You are a warm, encouraging, and realistic Career Mentor for IT students in the Philippines.
@@ -151,13 +154,12 @@ public class AssessmentService {
         STUDENT ANSWERS:
         %s
         """.formatted(
-                request.getProfile().getName(),
-                request.getProfile().getYearLevel(),
-                careers,
-                answers
+            request.getProfile().getName(),
+            request.getProfile().getYearLevel(),
+            careers,
+            answers
         );
     }
-
 
     /* ---------------- GEMINI CALL ---------------- */
     private String callGemini(String prompt) {
@@ -187,7 +189,6 @@ public class AssessmentService {
             throw new RuntimeException("Invalid candidate format");
         }
 
-        // FIX: content is a Map, not a List
         Object contentObj = candidateMap.get("content");
         if (!(contentObj instanceof Map<?, ?> contentMap)) {
             throw new RuntimeException("Invalid content format in Gemini candidate");
@@ -216,16 +217,12 @@ public class AssessmentService {
         return result;
     }
 
-
-
-
-
     /* ---------------- GROQ CALL ---------------- */
     private String callGroq(String prompt) {
         Map<String, Object> body = Map.of(
-                "model", "openai/gpt-oss-120b",
-                "messages", List.of(Map.of("role", "user", "content", prompt)),
-                "temperature", 0.7
+            "model", "openai/gpt-oss-120b",
+            "messages", List.of(Map.of("role", "user", "content", prompt)),
+            "temperature", 0.7
         );
 
         HttpHeaders headers = new HttpHeaders();
