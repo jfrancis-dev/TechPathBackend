@@ -11,4 +11,6 @@ public interface AssessmentRepository extends JpaRepository<Assessment, Long> {
 
     // Optional: find by userId if you want
     List<Assessment> findByUserId(Long userId);
+
+    List<Assessment> findByUserIdOrderByCreatedAtDesc(Long userId);
 }

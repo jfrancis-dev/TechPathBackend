@@ -49,7 +49,9 @@ public class AssessmentService {
                 aiResponse = callGroq(prompt);
             }
 
-            AnalysisResult result = objectMapper.readValue(aiResponse, AnalysisResult.class);
+            // Clean AI response if it contains markdown code blocks
+            String cleanedResponse = aiResponse.replaceAll("```json", "").replaceAll("```", "").trim();
+            AnalysisResult result = objectMapper.readValue(cleanedResponse, AnalysisResult.class);
 
             // HARD FILTER — only allowed careers, add salary & difficulty info
             result.setRecommendations(
@@ -75,9 +77,28 @@ public class AssessmentService {
 
             assessmentRepository.save(assessment);
 
-            return assessment.getId().toString(); // return DB id as sessionId
+            return assessment.getId().toString();
         } catch (Exception e) {
             throw new RuntimeException("Assessment processing failed", e);
+        }
+    }
+
+    /**
+     * Fetch the most recent assessment for a specific user.
+     */
+    public Assessment getLatestAssessment(Long userId) {
+        try {
+            // Fetch assessments for user, sorted by date descending
+            List<Assessment> assessments = assessmentRepository.findByUserIdOrderByCreatedAtDesc(userId);
+
+            if (assessments.isEmpty()) {
+                return null;
+            }
+
+            // Return the full entity
+            return assessments.get(0);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to retrieve latest result: " + e.getMessage(), e);
         }
     }
 
@@ -90,25 +111,22 @@ public class AssessmentService {
             Assessment assessment = assessmentRepository.findById(assessmentId)
                 .orElseThrow(() -> new RuntimeException("Assessment not found"));
 
-            Object rawResult = assessment.getAnalysisResult();
-
-            if (rawResult == null) {
-                return null;
-            }
-
-            // If Hibernate already mapped it correctly, return it
-            if (rawResult instanceof AnalysisResult) {
-                return (AnalysisResult) rawResult;
-            }
-
-            // If it's a LinkedHashMap (common JPA conversion error), convert manually
-            return objectMapper.convertValue(rawResult, AnalysisResult.class);
+            return convertToAnalysisResult(assessment.getAnalysisResult());
         } catch (Exception e) {
             throw new RuntimeException("Failed to retrieve result: " + e.getMessage(), e);
         }
     }
 
-    /* ---------------- PROMPT ---------------- */
+    /**
+     * Helper to handle JPA/Jackson conversion logic.
+     */
+    private AnalysisResult convertToAnalysisResult(Object rawResult) {
+        if (rawResult == null) return null;
+        if (rawResult instanceof AnalysisResult) return (AnalysisResult) rawResult;
+        return objectMapper.convertValue(rawResult, AnalysisResult.class);
+    }
+
+    /* ---------------- PROMPT, GEMINI, and GROQ methods (Omitted for brevity, unchanged) ---------------- */
     private String buildMentorPrompt(AssessmentRequest request) {
         String answers = request.getAnswers().stream()
             .map(a -> "Q: " + a.getQuestionText() + " → " + a.getSelectedOptionText())
@@ -178,7 +196,6 @@ public class AssessmentService {
         );
     }
 
-    /* ---------------- GEMINI CALL ---------------- */
     private String callGemini(String prompt) {
         Map<String, Object> part = Map.of("text", prompt);
         Map<String, Object> content = Map.of("parts", List.of(part));
@@ -234,7 +251,6 @@ public class AssessmentService {
         return result;
     }
 
-    /* ---------------- GROQ CALL ---------------- */
     private String callGroq(String prompt) {
         Map<String, Object> body = Map.of(
             "model", "openai/gpt-oss-120b",
