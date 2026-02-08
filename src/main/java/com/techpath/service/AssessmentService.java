@@ -85,10 +85,27 @@ public class AssessmentService {
      * Fetch an assessment by its ID.
      */
     public AnalysisResult getResult(String id) {
-        Long assessmentId = Long.parseLong(id);
-        Assessment assessment = assessmentRepository.findById(assessmentId)
-            .orElseThrow(() -> new RuntimeException("Assessment not found"));
-        return assessment.getAnalysisResult();
+        try {
+            Long assessmentId = Long.parseLong(id);
+            Assessment assessment = assessmentRepository.findById(assessmentId)
+                .orElseThrow(() -> new RuntimeException("Assessment not found"));
+
+            Object rawResult = assessment.getAnalysisResult();
+
+            if (rawResult == null) {
+                return null;
+            }
+
+            // If Hibernate already mapped it correctly, return it
+            if (rawResult instanceof AnalysisResult) {
+                return (AnalysisResult) rawResult;
+            }
+
+            // If it's a LinkedHashMap (common JPA conversion error), convert manually
+            return objectMapper.convertValue(rawResult, AnalysisResult.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to retrieve result: " + e.getMessage(), e);
+        }
     }
 
     /* ---------------- PROMPT ---------------- */

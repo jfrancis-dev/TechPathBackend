@@ -3,18 +3,19 @@ package com.techpath.util;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.techpath.model.AnalysisResult;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
-@Converter(autoApply = false) // MUST BE FALSE
-public class JsonConverter implements AttributeConverter<Object, String> {
+@Converter(autoApply = false)
+public class JsonConverter implements AttributeConverter<AnalysisResult, String> {
 
-    private final static ObjectMapper mapper = new ObjectMapper()
+    private static final ObjectMapper mapper = new ObjectMapper()
         .registerModule(new JavaTimeModule())
         .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
     @Override
-    public String convertToDatabaseColumn(Object attribute) {
+    public String convertToDatabaseColumn(AnalysisResult attribute) {
         if (attribute == null) return null;
         try {
             return mapper.writeValueAsString(attribute);
@@ -24,12 +25,10 @@ public class JsonConverter implements AttributeConverter<Object, String> {
     }
 
     @Override
-    public Object convertToEntityAttribute(String dbData) {
+    public AnalysisResult convertToEntityAttribute(String dbData) {
         if (dbData == null || dbData.isEmpty()) return null;
         try {
-            // Note: Returning Object.class is generic;
-            // specify a type if you know what the JSON represents.
-            return mapper.readValue(dbData, Object.class);
+            return mapper.readValue(dbData, AnalysisResult.class);
         } catch (Exception e) {
             throw new RuntimeException("JSON parsing failed", e);
         }
