@@ -31,11 +31,11 @@ class TechPathApiIntegrationTests {
     private int port;
 
     @MockitoBean
-    private GroqAssessmentClient provider;
+    private AssessmentModelClient provider;
 
     @Test
     void registrationLoginSubmissionHistoryAndOwnershipUseRealPostgres() throws Exception {
-        when(provider.generate(anyString())).thenReturn(AssessmentContractTests.report());
+        when(provider.generateWithGroq(anyString())).thenReturn(AssessmentContractTests.report());
 
         assertEquals(200, send("GET", "/actuator/health/readiness", null, null).statusCode());
         assertEquals(401, send("GET", "/api/assessments/latest", null, null).statusCode());
@@ -68,7 +68,7 @@ class TechPathApiIntegrationTests {
         var latest = send("GET", "/api/assessments/latest", token, null);
         assertEquals(200, latest.statusCode());
         assertEquals(reportId, json.readTree(latest.body()).get("id").asText());
-        verify(provider).generate(argThat(prompt -> !prompt.contains("test-user-") && !prompt.contains("PrivateName")));
+        verify(provider).generateWithGroq(argThat(prompt -> !prompt.contains("test-user-") && !prompt.contains("PrivateName")));
     }
 
     private JsonNode register() throws Exception {

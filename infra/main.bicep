@@ -16,7 +16,8 @@ param minReplicas int = 0
 @minValue(1)
 param maxReplicas int = 1
 param frontendOrigin string = ''
-param groqModel string = 'openai/gpt-oss-20b'
+param geminiModel string = 'gemini-3.5-flash-lite'
+param groqModel string = 'openai/gpt-oss-120b'
 
 @secure()
 param dbUrl string = ''
@@ -30,6 +31,8 @@ param dbCaCert string = ''
 param jwtSecret string = ''
 @secure()
 param groqApiKey string = ''
+@secure()
+param geminiApiKey string = ''
 
 var tags = {
   project: 'techpath'
@@ -58,7 +61,8 @@ resource apiEnvironment 'Microsoft.App/managedEnvironments@2025-01-01' = if (dep
   tags: tags
   properties: {
     appLogsConfiguration: {
-      destination: 'none'
+      // Logs are routed only when diagnostic settings are configured.
+      destination: 'azure-monitor'
     }
     workloadProfiles: [
       {
@@ -85,14 +89,16 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = if (deployApi) {
         targetPort: 8080
         transport: 'auto'
       }
-      secrets: [
+      secrets: concat([
         { name: 'db-url', value: dbUrl }
         { name: 'db-username', value: dbUsername }
         { name: 'db-password', value: dbPassword }
         { name: 'db-ca-cert', value: dbCaCert }
         { name: 'jwt-secret', value: jwtSecret }
         { name: 'groq-api-key', value: groqApiKey }
-      ]
+      ], empty(geminiApiKey) ? [] : [
+        { name: 'gemini-api-key', value: geminiApiKey }
+      ])
     }
     template: {
       terminationGracePeriodSeconds: 30
@@ -104,16 +110,19 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = if (deployApi) {
             cpu: json(cpu)
             memory: memory
           }
-          env: [
+          env: concat([
             { name: 'SPRING_PROFILES_ACTIVE', value: 'prod' }
             { name: 'CORS_ALLOWED_ORIGIN', value: empty(frontendOrigin) ? 'https://${website.properties.defaultHostname}' : frontendOrigin }
+            { name: 'GEMINI_MODEL', value: geminiModel }
             { name: 'GROQ_MODEL', value: groqModel }
             { name: 'DB_URL', secretRef: 'db-url' }
             { name: 'DB_USERNAME', secretRef: 'db-username' }
             { name: 'DB_PASSWORD', secretRef: 'db-password' }
             { name: 'JWT_SECRET', secretRef: 'jwt-secret' }
             { name: 'GROQ_API_KEY', secretRef: 'groq-api-key' }
-          ]
+          ], empty(geminiApiKey) ? [] : [
+            { name: 'GEMINI_API_KEY', secretRef: 'gemini-api-key' }
+          ])
           volumeMounts: [
             { volumeName: 'db-ca', mountPath: '/etc/techpath-db-ca' }
           ]
