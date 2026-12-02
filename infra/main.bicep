@@ -25,6 +25,8 @@ param dbUsername string = ''
 @secure()
 param dbPassword string = ''
 @secure()
+param dbCaCert string = ''
+@secure()
 param jwtSecret string = ''
 @secure()
 param groqApiKey string = ''
@@ -87,6 +89,7 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = if (deployApi) {
         { name: 'db-url', value: dbUrl }
         { name: 'db-username', value: dbUsername }
         { name: 'db-password', value: dbPassword }
+        { name: 'db-ca-cert', value: dbCaCert }
         { name: 'jwt-secret', value: jwtSecret }
         { name: 'groq-api-key', value: groqApiKey }
       ]
@@ -111,6 +114,9 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = if (deployApi) {
             { name: 'JWT_SECRET', secretRef: 'jwt-secret' }
             { name: 'GROQ_API_KEY', secretRef: 'groq-api-key' }
           ]
+          volumeMounts: [
+            { volumeName: 'db-ca', mountPath: '/etc/techpath-db-ca' }
+          ]
           probes: [
             {
               type: 'Startup'
@@ -131,6 +137,15 @@ resource api 'Microsoft.App/containerApps@2025-01-01' = if (deployApi) {
               timeoutSeconds: 6
               failureThreshold: 3
             }
+          ]
+        }
+      ]
+      volumes: [
+        {
+          name: 'db-ca'
+          storageType: 'Secret'
+          secrets: [
+            { secretRef: 'db-ca-cert', path: 'supabase-ca.crt' }
           ]
         }
       ]

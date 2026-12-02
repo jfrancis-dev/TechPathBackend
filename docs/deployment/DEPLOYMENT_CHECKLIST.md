@@ -10,7 +10,7 @@
 
 ## After approval
 
-- [ ] Apply the schema to the new Supabase database. Validate least-privilege runtime access and verified TLS.
+- [ ] Apply the schema to the new Supabase database. Validate least-privilege runtime access and verified TLS using the downloaded Supabase root certificate.
 - [ ] Set GitHub environments, Azure federation, secure runtime settings, and the frontend deployment token.
 - [ ] Publish and verify a public SHA-tagged image. Run Bicep validation and what-if, then provision the Azure resources.
 - [ ] Confirm readiness and deploy the frontend build configured with the API HTTPS origin.
