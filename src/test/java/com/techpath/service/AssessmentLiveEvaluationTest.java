@@ -13,11 +13,9 @@ class AssessmentLiveEvaluationTest {
     void measuresLiveOutputContractAcrossSyntheticQuestionnaires() throws Exception {
         String apiKey = System.getenv("GROQ_API_KEY");
         assertTrue(apiKey != null && !apiKey.isBlank(), "Set GROQ_API_KEY for the explicit live evaluation.");
-        String model = System.getenv().getOrDefault("GROQ_MODEL", "openai/gpt-oss-120b");
-        String geminiKey = System.getenv().getOrDefault("GEMINI_API_KEY", "");
-        String geminiModel = System.getenv().getOrDefault("GEMINI_MODEL", "gemini-3.5-flash-lite");
+        String model = System.getenv().getOrDefault("GROQ_MODEL", "openai/gpt-oss-20b");
         var questionnaire = new AssessmentQuestionnaire();
-        var evaluator = new AssessmentService(null, questionnaire, new AssessmentModelClient(geminiKey, geminiModel, apiKey, model));
+        var evaluator = new AssessmentService(null, questionnaire, new GroqAssessmentClient(apiKey, model));
         int passed = 0;
         long totalMs = 0;
 
@@ -37,9 +35,8 @@ class AssessmentLiveEvaluationTest {
             if (i < 5) Thread.sleep(15_000L); // Keep the opt-in run under the provider's token-per-minute quota.
         }
 
-        String evaluationPath = geminiKey.isBlank() ? model : geminiModel + " then " + model;
-        System.out.printf("Configured providers %s: %d/6 valid, %d failures, mean latency %d ms%n",
-            evaluationPath, passed, 6 - passed, totalMs / 6);
+        System.out.printf("Model %s: %d/6 valid, %d failures, mean latency %d ms%n",
+            model, passed, 6 - passed, totalMs / 6);
         assertEquals(6, passed, "Every live report must pass the same output contract as the application.");
     }
 }

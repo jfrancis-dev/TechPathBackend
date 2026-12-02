@@ -4,7 +4,7 @@
 
 - [ ] Rotate the Google key exposed in Git history and verify any currently hosted application using it.
 - [ ] Confirm both workflows validate without production deployment. Verify frontend lint, production build, backend tests, container startup, and PostgreSQL integration.
-- [ ] Run the synthetic provider evaluation with free projects and record results in the README. Check Google's unpaid-service terms before enabling the Gemini key on a public release.
+- [ ] Run the synthetic Groq evaluation with a free project and record results in the README.
 - [ ] Confirm selected regions, SKU availability, container memory and cold-start behavior, subscription eligibility, and budget alerts.
 - [ ] Check whether the old MySQL plan needs a separate backup. The approved Supabase launch starts with an empty database. Aiven lists December 21, 2026 as the retirement date for its Free MySQL plan. [Aiven retirement notice](https://aiven.io/docs/products/mysql/howto/mysql-free-tier-migration-options)
 

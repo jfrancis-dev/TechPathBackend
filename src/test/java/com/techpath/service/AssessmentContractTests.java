@@ -52,62 +52,14 @@ class AssessmentContractTests {
     @Test
     void invalidProviderResponseDoesNotCreateAnAssessment() throws Exception {
         var repository = mock(AssessmentRepository.class);
-        var provider = mock(AssessmentModelClient.class);
-        when(provider.generateWithGroq(anyString())).thenReturn(new AnalysisResult());
+        var provider = mock(GroqAssessmentClient.class);
+        when(provider.generate(anyString())).thenReturn(new AnalysisResult());
         var service = new AssessmentService(repository, new AssessmentQuestionnaire(), provider);
 
         assertThrows(ResponseStatusException.class, () -> service.processAssessment(1, selections(3)));
         verifyNoInteractions(repository);
         assertEquals(429, assertThrows(ResponseStatusException.class, () ->
             service.processAssessment(1, selections(3))).getStatusCode().value());
-    }
-
-    @Test
-    void aValidGeminiReportUsesOnlyThePrimaryProvider() throws Exception {
-        var provider = mock(AssessmentModelClient.class);
-        when(provider.geminiConfigured()).thenReturn(true);
-        when(provider.generateWithGemini(anyString())).thenReturn(report());
-        var service = new AssessmentService(mock(AssessmentRepository.class), new AssessmentQuestionnaire(), provider);
-
-        assertEquals(3, service.analyze("Synthetic questionnaire").getRecommendations().size());
-        verify(provider).generateWithGemini(anyString());
-        verify(provider, never()).generateWithGroq(anyString());
-    }
-
-    @Test
-    void fallsBackToGroqAfterAGeminiErrorOrInvalidReport() throws Exception {
-        var provider = mock(AssessmentModelClient.class);
-        when(provider.geminiConfigured()).thenReturn(true);
-        when(provider.generateWithGemini(anyString()))
-            .thenThrow(new ResponseStatusException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE))
-            .thenReturn(new AnalysisResult());
-        when(provider.generateWithGroq(anyString())).thenReturn(report(), report());
-        var service = new AssessmentService(mock(AssessmentRepository.class), new AssessmentQuestionnaire(), provider);
-
-        String prompt = "Synthetic questionnaire";
-        assertEquals(3, service.analyze(prompt).getRecommendations().size());
-        assertEquals(3, service.analyze(prompt).getRecommendations().size());
-        var sequence = inOrder(provider);
-        for (int invocation = 0; invocation < 2; invocation++) {
-            sequence.verify(provider).generateWithGemini(anyString());
-            sequence.verify(provider).generateWithGroq(anyString());
-        }
-    }
-
-    @Test
-    void geminiParserUsesAnswerPartsAndRejectsTruncatedResponses() throws Exception {
-        var json = new ObjectMapper();
-        var candidate = json.createObjectNode().put("finishReason", "STOP");
-        var parts = candidate.putObject("content").putArray("parts");
-        parts.addObject().put("thought", true).put("text", "Internal reasoning");
-        String reportJson = json.writeValueAsString(report());
-        parts.addObject().put("text", reportJson.substring(0, 15));
-        parts.addObject().put("text", reportJson.substring(15));
-
-        var provider = new AssessmentModelClient("", "gemini-3.5-flash-lite", "", "openai/gpt-oss-120b");
-        assertEquals("Explore practical IT roles.", provider.parseGemini(candidate).getSummary());
-        candidate.put("finishReason", "MAX_TOKENS");
-        assertThrows(ResponseStatusException.class, () -> provider.parseGemini(candidate));
     }
 
     @Test

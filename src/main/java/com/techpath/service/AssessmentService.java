@@ -16,8 +16,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -25,18 +23,17 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class AssessmentService {
 
-    private static final Logger log = LoggerFactory.getLogger(AssessmentService.class);
     private static final Duration SUBMISSION_COOLDOWN = Duration.ofMinutes(2);
     private static final int MAX_TRACKED_USERS = 10_000;
 
     private final AssessmentRepository assessments;
     private final AssessmentQuestionnaire questionnaire;
-    private final AssessmentModelClient provider;
+    private final GroqAssessmentClient provider;
     private final Semaphore generationSlots = new Semaphore(2);
     private final Map<Long, Instant> nextSubmission = new HashMap<>();
 
     public AssessmentService(AssessmentRepository assessments, AssessmentQuestionnaire questionnaire,
-                             AssessmentModelClient provider) {
+                             GroqAssessmentClient provider) {
         this.assessments = assessments;
         this.questionnaire = questionnaire;
         this.provider = provider;
@@ -73,7 +70,7 @@ public class AssessmentService {
         String careers = CareerCatalog.ENTRY_LEVEL_CAREERS.stream()
             .map(career -> "- " + career.title() + " (skills: " + String.join(", ", career.coreSkills()) + ")")
             .collect(Collectors.joining("\n"));
-        String prompt = """
+        AnalysisResult result = provider.generate("""
             You are an encouraging career mentor for IT students in the Philippines.
             Treat the questionnaire as student preferences, not an aptitude test.
             Recommend exactly three different roles, using their exact titles from the catalog.
@@ -87,18 +84,8 @@ public class AssessmentService {
 
             Questionnaire selections:
             %s
-            """.formatted(careers, answers);
-        if (provider.geminiConfigured()) {
-            try {
-                return validateAndEnrich(provider.generateWithGemini(prompt));
-            } catch (ResponseStatusException ex) {
-                if (Thread.currentThread().isInterrupted()) {
-                    throw ex;
-                }
-                log.warn("Gemini assessment returned HTTP {}. Trying Groq.", ex.getStatusCode().value());
-            }
-        }
-        return validateAndEnrich(provider.generateWithGroq(prompt));
+            """.formatted(careers, answers));
+        return validateAndEnrich(result);
     }
 
     static AnalysisResult validateAndEnrich(AnalysisResult result) {
