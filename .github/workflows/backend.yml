@@ -71,7 +71,17 @@ jobs:
       - name: Publish image
         env:
           IMAGE: ${{ steps.image.outputs.reference }}
-        run: docker push "$IMAGE"
+        run: |
+          for attempt in 1 2 3; do
+            if docker push "$IMAGE"; then
+              exit 0
+            fi
+            if (( attempt < 3 )); then
+              echo "Image push attempt $attempt failed. Retrying in $((attempt * 10)) seconds."
+              sleep "$((attempt * 10))"
+            fi
+          done
+          exit 1
 
   deploy:
     if: inputs.deploy && github.ref == 'refs/heads/main'
