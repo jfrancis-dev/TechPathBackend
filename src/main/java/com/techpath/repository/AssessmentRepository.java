@@ -1,16 +1,12 @@
 package com.techpath.repository;
 
 import com.techpath.model.Assessment;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
-@Repository
 public interface AssessmentRepository extends JpaRepository<Assessment, Long> {
 
-    // Optional: find by userId if you want
-    List<Assessment> findByUserId(Long userId);
+    Optional<Assessment> findByIdAndUserId(long id, long userId);
 
-    List<Assessment> findByUserIdOrderByCreatedAtDesc(Long userId);
+    Optional<Assessment> findFirstByUserIdOrderByCreatedAtDescIdDesc(long userId);
 }

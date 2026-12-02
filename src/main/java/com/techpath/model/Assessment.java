@@ -1,13 +1,13 @@
 package com.techpath.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import java.time.LocalDateTime;
-
-import com.techpath.util.JsonConverter; // we will create this
+import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
-@Table(name = "assessments")
+@Table(name = "assessments", schema = "techpath")
 @Data
 public class Assessment {
 
@@ -15,13 +15,11 @@ public class Assessment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Link to User
     @Column(nullable = false)
     private Long userId;
 
-    // Store AnalysisResult as JSON
-    @Convert(converter = JsonConverter.class)
-    @Column(columnDefinition = "json", nullable = false)
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb", nullable = false)
     private AnalysisResult analysisResult;
 
     @Column(nullable = false)

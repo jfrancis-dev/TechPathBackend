@@ -1,13 +1,8 @@
 package com.techpath.model;
 
-import lombok.Data;
-
 import java.util.List;
 
+public record AssessmentRequest(String yearLevel, Boolean adultConfirmed, List<Selection> answers) {
 
-@Data
-public class AssessmentRequest {
-    private Long userId;
-    private UserProfile profile;
-    private List<Answer> answers;
+    public record Selection(Integer questionId, String optionId) {}
 }

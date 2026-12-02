@@ -1,34 +1,40 @@
 package com.techpath.security;
 
-import io.jsonwebtoken.*;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import org.springframework.stereotype.Component;
-
-import java.security.Key;
+import javax.crypto.SecretKey;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Date;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 @Component
 public class JwtUtil {
 
-    private static final long EXPIRATION_TIME = 1000 * 60 * 60 * 24; // 24h
-    private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+    private final SecretKey key;
 
-    public String generateToken(Long userId, String email, String firstName) {
+    public JwtUtil(@Value("${techpath.jwt-secret}") String secret) {
+        key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+    }
+
+    public String generateToken(long userId) {
+        Instant now = Instant.now();
         return Jwts.builder()
-            .setSubject(userId.toString())
-            .claim("email", email)
-            .claim("firstName", firstName)  // <--- add firstName claim
-            .setIssuedAt(new Date())
-            .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
-            .signWith(SignatureAlgorithm.HS256, key)
+            .subject(Long.toString(userId))
+            .issuedAt(Date.from(now))
+            .expiration(Date.from(now.plus(Duration.ofHours(24))))
+            .signWith(key, Jwts.SIG.HS256)
             .compact();
     }
 
-    public Claims validateToken(String token) {
-        return Jwts.parserBuilder()
-            .setSigningKey(key)
-            .build()
-            .parseClaimsJws(token)
-            .getBody();
+    public long validateToken(String token) {
+        long id = Long.parseLong(Jwts.parser().verifyWith(key).build()
+            .parseSignedClaims(token).getPayload().getSubject());
+        if (id < 1) {
+            throw new IllegalArgumentException("Invalid subject");
+        }
+        return id;
     }
 }

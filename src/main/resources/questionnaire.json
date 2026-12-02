@@ -1,0 +1,975 @@
+{
+  "yearLevels": [
+    "Incoming Student (Senior High/Freshman)",
+    "1st Year College",
+    "2nd Year College",
+    "3rd Year College",
+    "4th Year College",
+    "Fresh Graduate",
+    "Career Shifter"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "text": "I enjoy working in a team and interacting with others.",
+      "options": [
+        {
+          "id": "1a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "1b",
+          "text": "Disagree"
+        },
+        {
+          "id": "1c",
+          "text": "Neutral"
+        },
+        {
+          "id": "1d",
+          "text": "Agree"
+        },
+        {
+          "id": "1e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "I prefer organizing my tasks and workspace in detail.",
+      "options": [
+        {
+          "id": "2a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "2b",
+          "text": "Disagree"
+        },
+        {
+          "id": "2c",
+          "text": "Neutral"
+        },
+        {
+          "id": "2d",
+          "text": "Agree"
+        },
+        {
+          "id": "2e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I am comfortable leading a group project or taking initiative.",
+      "options": [
+        {
+          "id": "3a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "3b",
+          "text": "Disagree"
+        },
+        {
+          "id": "3c",
+          "text": "Neutral"
+        },
+        {
+          "id": "3d",
+          "text": "Agree"
+        },
+        {
+          "id": "3e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "I like trying new ideas and solving complex problems.",
+      "options": [
+        {
+          "id": "4a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "4b",
+          "text": "Disagree"
+        },
+        {
+          "id": "4c",
+          "text": "Neutral"
+        },
+        {
+          "id": "4d",
+          "text": "Agree"
+        },
+        {
+          "id": "4e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "I feel at ease helping people who have questions or problems.",
+      "options": [
+        {
+          "id": "5a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "5b",
+          "text": "Disagree"
+        },
+        {
+          "id": "5c",
+          "text": "Neutral"
+        },
+        {
+          "id": "5d",
+          "text": "Agree"
+        },
+        {
+          "id": "5e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "I handle unexpected changes or problems without much stress.",
+      "options": [
+        {
+          "id": "6a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "6b",
+          "text": "Disagree"
+        },
+        {
+          "id": "6c",
+          "text": "Neutral"
+        },
+        {
+          "id": "6d",
+          "text": "Agree"
+        },
+        {
+          "id": "6e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "I prefer working on clear, structured tasks rather than vague ones.",
+      "options": [
+        {
+          "id": "7a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "7b",
+          "text": "Disagree"
+        },
+        {
+          "id": "7c",
+          "text": "Neutral"
+        },
+        {
+          "id": "7d",
+          "text": "Agree"
+        },
+        {
+          "id": "7e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "I often set high goals and work hard to achieve them.",
+      "options": [
+        {
+          "id": "8a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "8b",
+          "text": "Disagree"
+        },
+        {
+          "id": "8c",
+          "text": "Neutral"
+        },
+        {
+          "id": "8d",
+          "text": "Agree"
+        },
+        {
+          "id": "8e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "I enjoy explaining technical things to people who are not experts.",
+      "options": [
+        {
+          "id": "9a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "9b",
+          "text": "Disagree"
+        },
+        {
+          "id": "9c",
+          "text": "Neutral"
+        },
+        {
+          "id": "9d",
+          "text": "Agree"
+        },
+        {
+          "id": "9e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "I feel energized after long discussions or meetings with colleagues.",
+      "options": [
+        {
+          "id": "10a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "10b",
+          "text": "Disagree"
+        },
+        {
+          "id": "10c",
+          "text": "Neutral"
+        },
+        {
+          "id": "10d",
+          "text": "Agree"
+        },
+        {
+          "id": "10e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "Diagnosing and fixing computer or network problems.",
+      "options": [
+        {
+          "id": "11a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "11b",
+          "text": "Dislike"
+        },
+        {
+          "id": "11c",
+          "text": "Not sure"
+        },
+        {
+          "id": "11d",
+          "text": "Like"
+        },
+        {
+          "id": "11e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "Writing and debugging code to create software or apps.",
+      "options": [
+        {
+          "id": "12a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "12b",
+          "text": "Dislike"
+        },
+        {
+          "id": "12c",
+          "text": "Not sure"
+        },
+        {
+          "id": "12d",
+          "text": "Like"
+        },
+        {
+          "id": "12e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "Designing the look and feel of a website or mobile app.",
+      "options": [
+        {
+          "id": "13a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "13b",
+          "text": "Dislike"
+        },
+        {
+          "id": "13c",
+          "text": "Not sure"
+        },
+        {
+          "id": "13d",
+          "text": "Like"
+        },
+        {
+          "id": "13e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "Checking software for bugs and ensuring quality.",
+      "options": [
+        {
+          "id": "14a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "14b",
+          "text": "Dislike"
+        },
+        {
+          "id": "14c",
+          "text": "Not sure"
+        },
+        {
+          "id": "14d",
+          "text": "Like"
+        },
+        {
+          "id": "14e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Analyzing data to find patterns or insights.",
+      "options": [
+        {
+          "id": "15a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "15b",
+          "text": "Dislike"
+        },
+        {
+          "id": "15c",
+          "text": "Not sure"
+        },
+        {
+          "id": "15d",
+          "text": "Like"
+        },
+        {
+          "id": "15e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "Helping a customer solve a problem over a phone call or online chat.",
+      "options": [
+        {
+          "id": "16a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "16b",
+          "text": "Dislike"
+        },
+        {
+          "id": "16c",
+          "text": "Not sure"
+        },
+        {
+          "id": "16d",
+          "text": "Like"
+        },
+        {
+          "id": "16e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "Configuring or setting up network hardware (routers, cables, etc.).",
+      "options": [
+        {
+          "id": "17a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "17b",
+          "text": "Dislike"
+        },
+        {
+          "id": "17c",
+          "text": "Not sure"
+        },
+        {
+          "id": "17d",
+          "text": "Like"
+        },
+        {
+          "id": "17e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "Solving complex logical puzzles or technical challenges.",
+      "options": [
+        {
+          "id": "18a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "18b",
+          "text": "Dislike"
+        },
+        {
+          "id": "18c",
+          "text": "Not sure"
+        },
+        {
+          "id": "18d",
+          "text": "Like"
+        },
+        {
+          "id": "18e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "Working on creative tech projects like game or app design.",
+      "options": [
+        {
+          "id": "19a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "19b",
+          "text": "Dislike"
+        },
+        {
+          "id": "19c",
+          "text": "Not sure"
+        },
+        {
+          "id": "19d",
+          "text": "Like"
+        },
+        {
+          "id": "19e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "Learning new programming languages or technologies on my own.",
+      "options": [
+        {
+          "id": "20a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "20b",
+          "text": "Dislike"
+        },
+        {
+          "id": "20c",
+          "text": "Not sure"
+        },
+        {
+          "id": "20d",
+          "text": "Like"
+        },
+        {
+          "id": "20e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "Investigating security incidents to protect computer systems.",
+      "options": [
+        {
+          "id": "21a",
+          "text": "Strongly dislike"
+        },
+        {
+          "id": "21b",
+          "text": "Dislike"
+        },
+        {
+          "id": "21c",
+          "text": "Not sure"
+        },
+        {
+          "id": "21d",
+          "text": "Like"
+        },
+        {
+          "id": "21e",
+          "text": "Strongly like"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "High salary and financial rewards.",
+      "options": [
+        {
+          "id": "22a",
+          "text": "Not important"
+        },
+        {
+          "id": "22b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "22c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "22d",
+          "text": "Important"
+        },
+        {
+          "id": "22e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "Job stability and security (steady income, permanent position).",
+      "options": [
+        {
+          "id": "23a",
+          "text": "Not important"
+        },
+        {
+          "id": "23b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "23c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "23d",
+          "text": "Important"
+        },
+        {
+          "id": "23e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "Opportunities for personal achievement and advancement.",
+      "options": [
+        {
+          "id": "24a",
+          "text": "Not important"
+        },
+        {
+          "id": "24b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "24c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "24d",
+          "text": "Important"
+        },
+        {
+          "id": "24e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "Working in a supportive team with friendly co-workers.",
+      "options": [
+        {
+          "id": "25a",
+          "text": "Not important"
+        },
+        {
+          "id": "25b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "25c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "25d",
+          "text": "Important"
+        },
+        {
+          "id": "25e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "Having a creative, flexible work environment.",
+      "options": [
+        {
+          "id": "26a",
+          "text": "Not important"
+        },
+        {
+          "id": "26b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "26c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "26d",
+          "text": "Important"
+        },
+        {
+          "id": "26e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "Learning and professional development opportunities.",
+      "options": [
+        {
+          "id": "27a",
+          "text": "Not important"
+        },
+        {
+          "id": "27b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "27c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "27d",
+          "text": "Important"
+        },
+        {
+          "id": "27e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "Doing work that helps other people or the community.",
+      "options": [
+        {
+          "id": "28a",
+          "text": "Not important"
+        },
+        {
+          "id": "28b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "28c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "28d",
+          "text": "Important"
+        },
+        {
+          "id": "28e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "text": "Clear guidance and supervision from managers.",
+      "options": [
+        {
+          "id": "29a",
+          "text": "Not important"
+        },
+        {
+          "id": "29b",
+          "text": "Slightly important"
+        },
+        {
+          "id": "29c",
+          "text": "Somewhat important"
+        },
+        {
+          "id": "29d",
+          "text": "Important"
+        },
+        {
+          "id": "29e",
+          "text": "Very important"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "Which setting do you prefer for work/study?",
+      "options": [
+        {
+          "id": "30a",
+          "text": "A fast-paced office with lots of changes"
+        },
+        {
+          "id": "30b",
+          "text": "A quiet office or at home with a steady routine"
+        },
+        {
+          "id": "30c",
+          "text": "An outdoor or field environment"
+        },
+        {
+          "id": "30d",
+          "text": "A creative open space (e.g. design lab)"
+        },
+        {
+          "id": "30e",
+          "text": "No preference – I can adapt"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "text": "How do you prefer to solve a challenging work problem?",
+      "options": [
+        {
+          "id": "31a",
+          "text": "Collaborate and discuss with the team"
+        },
+        {
+          "id": "31b",
+          "text": "Research and analyze before deciding"
+        },
+        {
+          "id": "31c",
+          "text": "Experiment quickly with trial and error"
+        },
+        {
+          "id": "31d",
+          "text": "Seek guidance from a mentor or supervisor"
+        },
+        {
+          "id": "31e",
+          "text": "Work independently using logical steps"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "text": "What motivates you most in a job?",
+      "options": [
+        {
+          "id": "32a",
+          "text": "Helping customers or clients directly"
+        },
+        {
+          "id": "32b",
+          "text": "Building or creating something new"
+        },
+        {
+          "id": "32c",
+          "text": "Earning recognition or promotions"
+        },
+        {
+          "id": "32d",
+          "text": "Having a reliable routine each day"
+        },
+        {
+          "id": "32e",
+          "text": "Learning and solving difficult tasks"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "I believe I can learn difficult technical skills if I put in enough effort.",
+      "options": [
+        {
+          "id": "33a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "33b",
+          "text": "Disagree"
+        },
+        {
+          "id": "33c",
+          "text": "Neutral"
+        },
+        {
+          "id": "33d",
+          "text": "Agree"
+        },
+        {
+          "id": "33e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "When I don’t understand something technical at first, I keep trying until I figure it out.",
+      "options": [
+        {
+          "id": "34a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "34b",
+          "text": "Disagree"
+        },
+        {
+          "id": "34c",
+          "text": "Neutral"
+        },
+        {
+          "id": "34d",
+          "text": "Agree"
+        },
+        {
+          "id": "34e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "text": "I am confident I can learn new software, tools, or systems even without much guidance.",
+      "options": [
+        {
+          "id": "35a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "35b",
+          "text": "Disagree"
+        },
+        {
+          "id": "35c",
+          "text": "Neutral"
+        },
+        {
+          "id": "35d",
+          "text": "Agree"
+        },
+        {
+          "id": "35e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "Making mistakes while learning technology does not discourage me.",
+      "options": [
+        {
+          "id": "36a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "36b",
+          "text": "Disagree"
+        },
+        {
+          "id": "36c",
+          "text": "Neutral"
+        },
+        {
+          "id": "36d",
+          "text": "Agree"
+        },
+        {
+          "id": "36e",
+          "text": "Strongly agree"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "text": "I feel capable of handling a job that requires continuous learning and skill upgrades.",
+      "options": [
+        {
+          "id": "37a",
+          "text": "Strongly disagree"
+        },
+        {
+          "id": "37b",
+          "text": "Disagree"
+        },
+        {
+          "id": "37c",
+          "text": "Neutral"
+        },
+        {
+          "id": "37d",
+          "text": "Agree"
+        },
+        {
+          "id": "37e",
+          "text": "Strongly agree"
+        }
+      ]
+    }
+  ]
+}

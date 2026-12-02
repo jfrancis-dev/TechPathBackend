@@ -7,7 +7,7 @@ import java.util.List;
 @Data
 public class CareerRecommendation {
     private String title;
-    private int matchPercentage;
+    private Integer matchPercentage;
     private String description;
     private String reasoning;
     private String avgSalaryMetro;

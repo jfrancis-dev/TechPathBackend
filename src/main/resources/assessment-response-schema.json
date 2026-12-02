@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "unfairAdvantage": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "roadblockAnalysis": {
+      "type": "object",
+      "properties": {
+        "roadblock": {
+          "type": "string"
+        },
+        "potentialOutcome": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "roadblock",
+        "potentialOutcome"
+      ],
+      "additionalProperties": false
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "matchPercentage": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "reasoning": {
+            "type": "string"
+          },
+          "skillsNeeded": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "matchPercentage",
+          "description",
+          "reasoning",
+          "skillsNeeded"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "summary",
+    "unfairAdvantage",
+    "roadblockAnalysis",
+    "recommendations"
+  ],
+  "additionalProperties": false
+}

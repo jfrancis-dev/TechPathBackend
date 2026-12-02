@@ -4,53 +4,33 @@ import com.techpath.model.AnalysisResult;
 import com.techpath.model.Assessment;
 import com.techpath.model.AssessmentRequest;
 import com.techpath.service.AssessmentService;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/assessments")
 @RequiredArgsConstructor
-@CrossOrigin(
-    origins = {
-        "https://tptechpath.netlify.app",
-        "http://localhost:3000"
-    },
-    allowedHeaders = "*",
-    allowCredentials = "true",
-    methods = {
-        RequestMethod.GET,
-        RequestMethod.POST,
-        RequestMethod.OPTIONS
-    }
-)
 public class AssessmentController {
 
     private final AssessmentService assessmentService;
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> submit(@RequestBody AssessmentRequest request) {
-        String sessionId = assessmentService.processAssessment(request);
-        return ResponseEntity.ok(Map.of("sessionId", sessionId));
+    public Map<String, String> submit(@AuthenticationPrincipal Long userId, @RequestBody AssessmentRequest request) {
+        return Map.of("sessionId", assessmentService.processAssessment(userId, request));
     }
 
-    /**
-     * Endpoint to get the latest result for a user.
-     * Usage: GET /api/assessments/latest?userId=1
-     */
     @GetMapping("/latest")
-    public ResponseEntity<Assessment> getLatest(@RequestParam Long userId) {
-        Assessment assessment = assessmentService.getLatestAssessment(userId);
-        if (assessment == null) {
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.ok(assessment);
+    public ResponseEntity<Assessment> getLatest(@AuthenticationPrincipal Long userId) {
+        return assessmentService.getLatestAssessment(userId)
+            .map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AnalysisResult> getResult(@PathVariable String id) {
-        return ResponseEntity.ok(assessmentService.getResult(id));
+    public AnalysisResult getResult(@AuthenticationPrincipal Long userId, @PathVariable long id) {
+        return assessmentService.getResult(userId, id);
     }
 }
