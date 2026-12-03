@@ -1,26 +1,51 @@
 # Deploy TechPath
 
-## Local verification
+## Local development
 
-Install Java 17, Node.js 24, Docker, PostgreSQL client tools, and PowerShell 7. The commands below use PowerShell. Use a disposable PostgreSQL database for testing. The SQL script creates the schema once and should succeed on an empty target.
+Use Java 17, Docker, and PowerShell. Run the commands from the backend repository root. Start a disposable PostgreSQL database bound to localhost.
 
 ```powershell
-psql -v ON_ERROR_STOP=1 -f src/main/resources/db/migrations/V001__initial_postgresql_schema.sql
-$env:DB_URL = 'jdbc:postgresql://localhost:5432/techpath'
-$env:DB_USERNAME = 'techpath'
-$env:DB_PASSWORD = Read-Host 'Local database password' -MaskInput
-.\mvnw.cmd -B verify
-docker build -t techpath-api:local .
+docker run --rm -d --name techpath-local-db -p 127.0.0.1:55432:5432 -e POSTGRES_DB=techpath -e POSTGRES_USER=techpath -e POSTGRES_PASSWORD=local_fixture_only postgres:17-alpine
+docker exec techpath-local-db pg_isready -h 127.0.0.1 -U techpath -d techpath
 ```
 
-Set `PGHOST`, `PGPORT`, `PGDATABASE`, and `PGUSER` for the disposable database before applying the SQL. Use the PostgreSQL password prompt for `psql`. Maven runs the database integration test when `DB_URL` points at PostgreSQL. For the running API, generate a base64-encoded random 32-byte `JWT_SECRET` and keep it stable. Start with `java -jar target/techpath-0.0.1-SNAPSHOT.jar`. The frontend uses `npm ci`, `npm run lint`, and `npm run dev` from its own repository. Its dev server expects the API on localhost port 8080.
+If PostgreSQL is still starting, repeat `pg_isready` until it reports that it is accepting connections. Apply the schema once, then run the tests with the local database.
+
+```powershell
+Get-Content -Raw src/main/resources/db/migrations/V001__initial_postgresql_schema.sql |
+    docker exec -i techpath-local-db psql -v ON_ERROR_STOP=1 -U techpath -d techpath
+
+$env:DB_URL = 'jdbc:postgresql://localhost:55432/techpath'
+$env:DB_USERNAME = 'techpath'
+$env:DB_PASSWORD = 'local_fixture_only'
+.\mvnw.cmd -B -ntp verify
+```
+
+The integration test uses the real database and a mocked Groq response. It exercises registration, login, assessment submission, history, and report ownership. To start the API in the same shell, generate a signing key and set the local frontend origin.
+
+```powershell
+$jwtBytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($jwtBytes)
+$rng.Dispose()
+$env:JWT_SECRET = [Convert]::ToBase64String($jwtBytes)
+$env:CORS_ALLOWED_ORIGIN = 'http://localhost:3000'
+.\mvnw.cmd -B -ntp spring-boot:run
+```
+
+From a second terminal, run `curl.exe --fail --show-error http://localhost:8080/actuator/health/readiness` and expect `{"status":"UP"}`. To generate an assessment through the running app, set `GROQ_API_KEY` before starting the API. The evaluation example below shows how to enter the key without displaying it. Reuse the same local JWT signing key across restarts when you want existing tokens to stay valid.
+
+For the frontend, install Node.js 24, then run `npm ci`, `npm run lint`, and `npm run dev` from its own repository. The dev server expects the API on `http://localhost:8080`. When you finish testing, stop the API with Ctrl+C and run `docker stop techpath-local-db` to remove the disposable database container. To verify the backend image separately, run `docker build -t techpath-api:local .`.
 
 For a production frontend build, set `VITE_BACKEND_URL` to the publicly accessible HTTPS API origin before `npm run build`. Only public values belong in `VITE_` variables. The Static Web Apps config is included in `dist`. Update its CSP `connect-src` if you move the API to a custom domain.
+
+### Optional live model evaluation
 
 Run the optional live model evaluation in the backend repo using a Groq Free project key and synthetic fixtures:
 
 ```powershell
-$env:GROQ_API_KEY = Read-Host 'Groq key' -MaskInput
+$groqKey = Read-Host 'Groq key' -AsSecureString
+$env:GROQ_API_KEY = [System.Net.NetworkCredential]::new('', $groqKey).Password
 .\mvnw.cmd '-Dtechpath.liveEval=true' '-Dtest=AssessmentLiveEvaluationTest' test
 Remove-Item Env:GROQ_API_KEY
 ```
