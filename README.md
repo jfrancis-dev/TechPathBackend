@@ -9,7 +9,7 @@ The Spring Boot API behind TechPath, a career exploration app for Filipino IT st
 ## How the LLM integration works
 
 1. **Validate the answers.** Spring Boot checks the submitted option IDs and maps them to server-owned questionnaire text. The prompt includes those selections, the year level, and the career catalog. It excludes names, emails, and account IDs.
-2. **Generate a structured report.** A Java HTTP client calls Groq with a strict JSON schema and a 25-second request timeout. The default model is `openai/gpt-oss-20b`.
+2. **Generate a structured report.** A Java HTTP client calls Groq with a strict JSON schema and a 25-second time limit. If Groq reports that the generated JSON broke the schema, the client retries once within that limit. The default model is `openai/gpt-oss-20b`.
 3. **Check and save the result.** The service requires three distinct catalog roles, scores between 0 and 100, and usable explanations and skills. It fills salary and difficulty from the app catalog, sorts by estimated fit, and stores the accepted report as PostgreSQL JSONB.
 
 The API uses BCrypt password hashes and signed JWTs. Report reads are scoped to the authenticated account. Each API instance allows two concurrent generations and applies a two-minute cooldown per account.
@@ -32,6 +32,7 @@ The API uses BCrypt password hashes and signed JWTs. Report reads are scoped to 
 | --- | --- |
 | Questionnaire and prompt | [Answer validation](src/main/java/com/techpath/service/AssessmentQuestionnaire.java) · [Assessment service](src/main/java/com/techpath/service/AssessmentService.java) |
 | LLM response contract | [Groq client](src/main/java/com/techpath/service/GroqAssessmentClient.java) · [JSON schema](src/main/resources/assessment-response-schema.json) |
+| Prompt and LLM evals | [Prompt template](src/main/resources/assessment-prompt.txt) · [Career catalog](src/main/resources/career-catalog.json) · [Eval suite and results](evals/README.md) |
 | Auth and persistence | [Spring Security config](src/main/java/com/techpath/config/SecurityConfig.java) · [PostgreSQL schema](src/main/resources/db/migrations/V001__initial_postgresql_schema.sql) |
 | Release and infrastructure | [GitHub Actions](.github/workflows/backend.yml) · [Dockerfile](Dockerfile) · [Azure Bicep](infra/main.bicep) |
 
@@ -44,6 +45,8 @@ With Java 17, run the contract tests from PowerShell. They cover questionnaire v
 ```
 
 The [local setup guide](docs/deployment/DEPLOYMENT.md#local-development) shows how to start the API and run the PostgreSQL integration test with a mocked model response. It also includes an optional live model evaluation with synthetic inputs.
+
+The [LLM eval suite](evals/README.md) sends 24 synthetic profiles through the production prompt, schema, and model settings, then checks each report with fixed rules.
 
 ## Deploy on Azure
 

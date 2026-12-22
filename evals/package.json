@@ -1,0 +1,18 @@
+{
+  "name": "techpath-evals",
+  "private": true,
+  "description": "Promptfoo evaluations for the TechPath assessment prompt",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "eval": "node --env-file=promptfoo.env node_modules/promptfoo/dist/src/entrypoint.js eval --no-cache --no-share -j 1 --delay 25000 -o results/latest.json",
+    "eval:smoke": "node --env-file=promptfoo.env node_modules/promptfoo/dist/src/entrypoint.js eval --no-cache --no-share -j 1 --delay 25000 -o results/smoke.json --filter-first-n 3"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "promptfoo": "0.126.0"
+  }
+}

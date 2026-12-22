@@ -1,0 +1,34 @@
+{
+  "summary": "You enjoy finding patterns and prefer steady, structured work.",
+  "unfairAdvantage": {
+    "title": "Careful analysis",
+    "description": "You research before deciding, which helps when 90% of a task is checking details."
+  },
+  "roadblockAnalysis": {
+    "roadblock": "You have had little practice with real datasets.",
+    "potentialOutcome": "Spend 2 to 3 hours a week on a small Excel project, 24/7 access not required."
+  },
+  "recommendations": [
+    {
+      "title": "Junior QA Tester / QA Engineer",
+      "matchPercentage": 74,
+      "description": "Check software before it reaches users.",
+      "reasoning": "You like structured tasks. High salary matters less to you than stability.",
+      "skillsNeeded": ["Testing", "Attention to Detail"]
+    },
+    {
+      "title": "Junior Data Analyst",
+      "matchPercentage": 91,
+      "description": "Turn raw data into useful findings.",
+      "reasoning": "You strongly like analyzing data to find patterns.",
+      "skillsNeeded": ["Excel", "SQL"]
+    },
+    {
+      "title": "Junior Web Developer",
+      "matchPercentage": 60,
+      "description": "Build websites, for example with PHP 8 or React 19.",
+      "reasoning": "You are open to writing code and could earn a certificate by 2027.",
+      "skillsNeeded": ["HTML", "JavaScript"]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -20,16 +21,24 @@ import org.springframework.web.server.ResponseStatusException;
 public class GroqAssessmentClient {
 
     private static final URI ENDPOINT = URI.create("https://api.groq.com/openai/v1/chat/completions");
+    private static final Duration TIMEOUT = Duration.ofSeconds(25);
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     private final ObjectMapper json = new ObjectMapper();
     private final JsonNode schema;
     private final String apiKey;
     private final String model;
+    private final URI endpoint;
 
+    @Autowired
     public GroqAssessmentClient(@Value("${techpath.groq.api-key}") String apiKey,
                                 @Value("${techpath.groq.model}") String model) throws IOException {
+        this(apiKey, model, ENDPOINT);
+    }
+
+    GroqAssessmentClient(String apiKey, String model, URI endpoint) throws IOException {
         this.apiKey = apiKey;
         this.model = model;
+        this.endpoint = endpoint;
         try (var source = getClass().getResourceAsStream("/assessment-response-schema.json")) {
             schema = json.readTree(source);
         }
@@ -49,13 +58,12 @@ public class GroqAssessmentClient {
         );
 
         try {
-            var request = HttpRequest.newBuilder(ENDPOINT)
-                .timeout(Duration.ofSeconds(25))
-                .header("Content-Type", "application/json")
-                .header("Authorization", "Bearer " + apiKey)
-                .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
-                .build();
-            var response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            String payload = json.writeValueAsString(body);
+            long deadline = System.nanoTime() + TIMEOUT.toNanos();
+            var response = send(payload, deadline);
+            if (generatedInvalidJson(response)) {
+                response = send(payload, deadline); // One retry, inside the same time limit.
+            }
             if (response.statusCode() != 200) {
                 throw unavailable();
             }
@@ -71,6 +79,22 @@ public class GroqAssessmentClient {
         } catch (IOException ex) {
             throw unavailable();
         }
+    }
+
+    private HttpResponse<String> send(String payload, long deadline) throws IOException, InterruptedException {
+        var request = HttpRequest.newBuilder(endpoint)
+            .timeout(Duration.ofNanos(Math.max(1, deadline - System.nanoTime())))
+            .header("Content-Type", "application/json")
+            .header("Authorization", "Bearer " + apiKey)
+            .POST(HttpRequest.BodyPublishers.ofString(payload))
+            .build();
+        return http.send(request, HttpResponse.BodyHandlers.ofString());
+    }
+
+    /** Groq answers 400 with this code when the model's own output broke the schema. Another attempt can succeed. */
+    private boolean generatedInvalidJson(HttpResponse<String> response) throws IOException {
+        return response.statusCode() == 400
+            && json.readTree(response.body()).path("error").path("code").asText().equals("json_validate_failed");
     }
 
     private static ResponseStatusException unavailable() {

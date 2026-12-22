@@ -7,6 +7,8 @@ import com.techpath.model.CareerRecommendation;
 import com.techpath.repository.AssessmentRepository;
 import com.techpath.util.CareerCatalog;
 import com.techpath.util.CareerProfile;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Comparator;
@@ -29,14 +31,16 @@ public class AssessmentService {
     private final AssessmentRepository assessments;
     private final AssessmentQuestionnaire questionnaire;
     private final GroqAssessmentClient provider;
+    private final String promptTemplate;
     private final Semaphore generationSlots = new Semaphore(2);
     private final Map<Long, Instant> nextSubmission = new HashMap<>();
 
     public AssessmentService(AssessmentRepository assessments, AssessmentQuestionnaire questionnaire,
-                             GroqAssessmentClient provider) {
+                             GroqAssessmentClient provider) throws IOException {
         this.assessments = assessments;
         this.questionnaire = questionnaire;
         this.provider = provider;
+        this.promptTemplate = loadPromptTemplate();
     }
 
     public String processAssessment(long userId, AssessmentRequest request) {
@@ -67,25 +71,20 @@ public class AssessmentService {
     }
 
     AnalysisResult analyze(String answers) {
+        AnalysisResult result = provider.generate(promptTemplate.replace("{{answers}}", answers));
+        return validateAndEnrich(result);
+    }
+
+    private static String loadPromptTemplate() throws IOException {
         String careers = CareerCatalog.ENTRY_LEVEL_CAREERS.stream()
             .map(career -> "- " + career.title() + " (skills: " + String.join(", ", career.coreSkills()) + ")")
             .collect(Collectors.joining("\n"));
-        AnalysisResult result = provider.generate("""
-            You are an encouraging career mentor for IT students in the Philippines.
-            Treat the questionnaire as student preferences, not an aptitude test.
-            Recommend exactly three different roles, using their exact titles from the catalog.
-            Give each role an estimated fit from 0 to 100, explain which answers informed the
-            recommendation, and name practical skills the student can try.
-            Add a concise summary, a strength, and one potential roadblock with a constructive next step.
-            Ground the report in the answers and role catalog. Leave salary and difficulty to the app.
-
-            Role catalog:
-            %s
-
-            Questionnaire selections:
-            %s
-            """.formatted(careers, answers));
-        return validateAndEnrich(result);
+        try (var source = AssessmentService.class.getResourceAsStream("/assessment-prompt.txt")) {
+            // A Windows checkout may use CRLF, but the model must always receive the same LF text.
+            return new String(source.readAllBytes(), StandardCharsets.UTF_8)
+                .replace("\r\n", "\n")
+                .replace("{{roleCatalog}}", careers);
+        }
     }
 
     static AnalysisResult validateAndEnrich(AnalysisResult result) {
@@ -99,6 +98,10 @@ public class AssessmentService {
 
         var titles = new HashSet<String>();
         for (var role : result.getRecommendations()) {
+            if (role != null && role.getTitle() != null) {
+                // The model sometimes writes a lookalike such as U+2011 where the catalog title has a plain hyphen.
+                role.setTitle(role.getTitle().replaceAll("[\\u2010-\\u2015\\u2212]", "-"));
+            }
             if (role == null || !hasText(role.getTitle()) || !hasText(role.getDescription())
                 || !hasText(role.getReasoning()) || role.getSkillsNeeded() == null
                 || role.getSkillsNeeded().isEmpty() || !role.getSkillsNeeded().stream().allMatch(AssessmentService::hasText)
