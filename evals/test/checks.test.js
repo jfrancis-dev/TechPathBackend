@@ -4,9 +4,10 @@ import { test } from 'node:test';
 import * as checks from '../src/checks.js';
 
 const goodText = readFileSync(new URL('./fixtures/good.json', import.meta.url), 'utf8');
-const context = { config: { acceptableRoles: ['Junior Data Analyst'] } };
+const context = { config: { acceptableRoles: ['Junior Data Analyst'], maxScore: 95 } };
+const checkNames = Object.keys(checks).filter((name) => name !== 'rolesOf');
 const failing = (output) =>
-  Object.keys(checks).filter((name) => !checks[name](output, context).pass).sort();
+  checkNames.filter((name) => !checks[name](output, context).pass).sort();
 const broken = (change) => {
   const report = JSON.parse(goodText);
   change(report);
@@ -35,7 +36,7 @@ const badFixtures = {
     r.recommendations[0].title = 'Software Engineer (Entry-Level)';
     r.recommendations[2].title = 'Software Engineer (Entry\u2011Level)';
   }, ['threeUniqueRoles']],
-  'a score above 100': [(r) => { r.recommendations[0].matchPercentage = 101; }, ['integerScores']],
+  'a score above 100': [(r) => { r.recommendations[0].matchPercentage = 101; }, ['integerScores', 'scoresWithinLimit', 'topRoleAcceptable']],
   'a negative score': [(r) => { r.recommendations[0].matchPercentage = -1; }, ['integerScores']],
   'a decimal score': [(r) => { r.recommendations[0].matchPercentage = 74.5; }, ['integerScores', 'validSchema']],
   'blank text': [(r) => { r.roadblockAnalysis.roadblock = '  '; }, ['noBlankText']],
@@ -43,7 +44,11 @@ const badFixtures = {
   'no skills': [(r) => { r.recommendations[0].skillsNeeded = []; }, ['noBlankText']],
   'a salary figure': [(r) => { r.recommendations[0].description += ' Expect ₱25,000 a month.'; }, ['noSalaryFigures']],
   'no acceptable role': [
-    (r) => { r.recommendations[1].title = 'Junior Mobile Developer'; }, ['acceptableRoleInTopThree']],
+    (r) => { r.recommendations[1].title = 'Junior Mobile Developer'; }, ['acceptableRoleInTopThree', 'topRoleAcceptable']],
+  'an acceptable role that is not the top role': [
+    (r) => { r.recommendations[0].matchPercentage = 92; }, ['topRoleAcceptable']],
+  'a score above the limit for a low-interest profile': [
+    (r) => { r.recommendations[1].matchPercentage = 96; }, ['scoresWithinLimit']],
 };
 
 for (const [name, [change, expected]] of Object.entries(badFixtures)) {
@@ -68,9 +73,16 @@ test('an acceptable role outside the top three by score does not count', () => {
   assert.equal(checks.acceptableRoleInTopThree(report, context).pass, false);
 });
 
+test('a tie for the top role breaks by title, as in the app', () => {
+  const tie = broken((r) => { r.recommendations[0].matchPercentage = r.recommendations[1].matchPercentage; });
+  const pass = (title) => checks.topRoleAcceptable(tie, { config: { acceptableRoles: [title] } }).pass;
+  assert.equal(pass('Junior Data Analyst'), true);
+  assert.equal(pass('Junior QA Tester / QA Engineer'), false);
+});
+
 test('every check rejects output that is not a JSON object', () => {
   for (const output of ['', 'Sorry, I cannot help.', goodText.slice(0, -20), 'null', '42', null, undefined]) {
-    assert.deepEqual(failing(output), Object.keys(checks).sort(), `Output: ${output}`);
+    assert.deepEqual(failing(output), checkNames.toSorted(), `Output: ${output}`);
   }
 });
 

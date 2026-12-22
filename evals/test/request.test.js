@@ -9,6 +9,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import config from '../promptfooconfig.js';
 import { renderPrompt, responseSchema } from '../src/assessment.js';
+import { readRun, summarize } from '../src/suite.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const good = JSON.parse(readFileSync(new URL('./fixtures/good.json', import.meta.url), 'utf8'));
@@ -16,11 +17,22 @@ const work = mkdtempSync(join(tmpdir(), 'techpath-evals-'));
 const requests = [];
 let exitCode;
 let results;
+let resultsText;
 
-const reply = (content) => JSON.stringify({
+const reply = (content) => [200, JSON.stringify({
   choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content, reasoning: 'Fake reasoning.' } }],
   usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 },
-});
+})];
+const goodReply = reply(JSON.stringify(good));
+const invalidJson = [400, '{"error":{"code":"json_validate_failed"}}'];
+// One entry per request, in the order of the profiles in stub.config.js.
+const replies = [
+  goodReply, // clear-01: valid, but without the support role it expects.
+  invalidJson, goodReply, // mixed-01: recovers on the retry.
+  goodReply, // neutral-01: valid, but its scores are too high for a neutral profile.
+  invalidJson, invalidJson, // mixed-02: the retry fails too.
+  reply(JSON.stringify(good).slice(0, 200)), // mixed-03: cut-off JSON.
+];
 
 before(async () => {
   const server = createServer(async (request, response) => {
@@ -28,8 +40,8 @@ before(async () => {
     for await (const chunk of request) body += chunk;
     requests.push(JSON.parse(body));
     response.setHeader('Content-Type', 'application/json');
-    // First call: valid report, but without the support role that clear-01 expects. Second call: cut-off JSON.
-    response.end(reply(requests.length === 1 ? JSON.stringify(good) : JSON.stringify(good).slice(0, 200)));
+    const [status, content] = replies[requests.length - 1] ?? [500, 'Unexpected request'];
+    response.writeHead(status).end(content);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 
@@ -42,13 +54,14 @@ before(async () => {
     { cwd: root, env, timeout: 90_000 }, (error) => resolve(error ? error.code : 0));
   });
   server.close();
-  results = JSON.parse(readFileSync(output, 'utf8')).results.results;
+  resultsText = readFileSync(output, 'utf8');
+  results = JSON.parse(resultsText).results.results;
 });
 
 after(() => rmSync(work, { recursive: true, force: true, maxRetries: 5 }));
 
 test('promptfoo sends exactly the production request, with no added temperature', () => {
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, replies.length);
   assert.deepEqual(requests[0], {
     model: 'openai/gpt-oss-20b',
     messages: [{ role: 'user', content: renderPrompt(config.tests[0].vars.answers) }],
@@ -71,17 +84,26 @@ test('the settings above are still the ones in GroqAssessmentClient', () => {
     '"max_completion_tokens", 1700,',
     '"response_format", Map.of("type", "json_schema", "json_schema",',
     'Map.of("name", "techpath_assessment", "strict", true, "schema", schema))',
-  ].join(' '), 'The production request changed. Update promptfooconfig.js and this test together.');
+  ].join(' '), 'The production request changed. Update src/groq.js and this test together.');
   assert.match(read('resources/application.properties'), /^techpath\.groq\.model=\$\{GROQ_MODEL:openai\/gpt-oss-20b\}\r?$/m);
 });
 
 test('promptfoo runs every check and reports failures', () => {
   assert.equal(exitCode, 100);
-  const failedMetrics = (result) => result.gradingResult.componentResults
-    .filter((component) => !component.pass).map((component) => component.assertion.metric).sort();
-  const [clear, mixed] = results.toSorted((a, b) => a.testIdx - b.testIdx);
-  assert.equal(clear.gradingResult.componentResults.length, 7);
-  assert.deepEqual(failedMetrics(clear), ['acceptable role']);
-  assert.equal(mixed.gradingResult.componentResults.length, 6);
-  assert.equal(failedMetrics(mixed).length, 6);
+  const byId = Object.fromEntries(results.map((result) => [result.testCase.metadata.id, result]));
+  const outcome = (id) => byId[id].gradingResult.componentResults
+    .map((component) => [component.assertion.metric, component.pass]);
+  const failed = (id) => outcome(id).filter(([, pass]) => !pass).map(([metric]) => metric).sort();
+  assert.equal(outcome('clear-01-helpdesk').length, 8);
+  assert.deepEqual(failed('clear-01-helpdesk'), ['acceptable role', 'top role acceptable']);
+  assert.deepEqual(failed('mixed-01-code-and-people'), []);
+  assert.deepEqual(failed('neutral-01-all-neutral'), ['low interest, low scores']);
+  assert.match(byId['mixed-02-data-and-security'].error, /json_validate_failed/);
+  assert.equal(failed('mixed-03-design-and-testing').length, 6);
+});
+
+test('the whole-run report reads a real promptfoo results file', () => {
+  const summary = summarize(readRun({ results: { results } }));
+  assert.deepEqual([summary.profiles, summary.valid, summary.firstAttemptFailures, summary.recoveredByRetry], [5, 3, 2, 1]);
+  assert.ok(!resultsText.includes('fake-key'), 'The results file must not hold the API key.');
 });

@@ -46,7 +46,7 @@ With Java 17, run the contract tests from PowerShell. They cover questionnaire v
 
 The [local setup guide](docs/deployment/DEPLOYMENT.md#local-development) shows how to start the API and run the PostgreSQL integration test with a mocked model response. It also includes an optional live model evaluation with synthetic inputs.
 
-The [LLM eval suite](evals/README.md) sends 24 synthetic profiles through the production prompt, schema, and model settings, then checks each report with fixed rules.
+The [LLM eval suite](evals/README.md) sends 30 synthetic profiles through the production prompt, schema, and model settings, then checks each report with fixed rules.
 
 ## Deploy on Azure
 

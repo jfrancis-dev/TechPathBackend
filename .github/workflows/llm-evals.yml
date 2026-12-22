@@ -61,11 +61,11 @@ jobs:
 
   # A separate job, so a run without the key shows this as "Skipped" and never with a green check.
   live-evals:
-    name: Live evals (24 profiles)
+    name: Live evals (30 profiles)
     needs: check-tests
     if: needs.check-tests.outputs.has-key == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6

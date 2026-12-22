@@ -290,6 +290,7 @@
     "category": "neutral-or-contradictory",
     "description": "Neutral on every rated question",
     "yearLevel": "Incoming Student (Senior High/Freshman)",
+    "maxScore": 60,
     "optionIds": [
       "1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "10c",
       "11c", "12c", "13c", "14c", "15c", "16c", "17c", "18c", "19c", "20c", "21c",
@@ -316,6 +317,7 @@
     "category": "neutral-or-contradictory",
     "description": "Gives the lowest rating to every rated question",
     "yearLevel": "Fresh Graduate",
+    "maxScore": 30,
     "optionIds": [
       "1a", "2a", "3a", "4a", "5a", "6a", "7a", "8a", "9a", "10a",
       "11a", "12a", "13a", "14a", "15a", "16a", "17a", "18a", "19a", "20a", "21a",

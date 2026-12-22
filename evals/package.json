@@ -8,8 +8,10 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
-    "eval": "node --env-file=promptfoo.env node_modules/promptfoo/dist/src/entrypoint.js eval --no-cache --no-share -j 1 --delay 25000 -o results/latest.json",
-    "eval:smoke": "node --env-file=promptfoo.env node_modules/promptfoo/dist/src/entrypoint.js eval --no-cache --no-share -j 1 --delay 25000 -o results/smoke.json --filter-first-n 3"
+    "eval": "node src/run.js",
+    "eval:tuning": "node src/run.js --filter-metadata set=tuning",
+    "eval:smoke": "node src/run.js --filter-first-n 3",
+    "report": "node src/suite.js"
   },
   "devDependencies": {
     "ajv": "8.20.0",

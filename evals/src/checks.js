@@ -31,7 +31,7 @@ const check = (findProblems) => (output, context) => {
 const plainHyphens = (title) =>
   typeof title === 'string' ? title.replace(/[\u2010-\u2015\u2212]/g, '-') : title;
 
-const rolesOf = (report) =>
+export const rolesOf = (report) =>
   Array.isArray(report.recommendations)
     ? report.recommendations.map((role) => ({ ...role, title: plainHyphens(role?.title) }))
     : [];
@@ -120,4 +120,23 @@ export const acceptableRoleInTopThree = check((report, context) => {
   return topThree.some((title) => acceptableRoles.includes(title))
     ? []
     : [`Expected one of [${acceptableRoles.join(', ')}] but the top three were [${topThree.join(', ')}]`];
+});
+
+/** Clear profiles only, and stricter than the check above. Ties break by title, as in validateAndEnrich(). */
+export const topRoleAcceptable = check((report, context) => {
+  const [top] = rolesOf(report).toSorted((a, b) =>
+    b.matchPercentage - a.matchPercentage || (a.title < b.title ? -1 : Number(a.title > b.title)));
+  const { acceptableRoles } = context.config;
+  return acceptableRoles.includes(top?.title)
+    ? []
+    : [`Expected the top role to be one of [${acceptableRoles.join(', ')}] but it was "${top?.title}"`];
+});
+
+/** Only for profiles that show little interest. The limit comes from the assertion's config. */
+export const scoresWithinLimit = check((report, context) => {
+  const roles = rolesOf(report);
+  if (roles.length === 0) return ['No recommendations to check'];
+  const { maxScore } = context.config;
+  return roles.filter((role) => !(role.matchPercentage <= maxScore))
+    .map((role) => `"${role.title}" scored ${role.matchPercentage}, above the limit of ${maxScore} for this profile`);
 });

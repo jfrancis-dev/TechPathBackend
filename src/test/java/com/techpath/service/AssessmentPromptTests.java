@@ -14,9 +14,9 @@ import static org.mockito.Mockito.*;
 
 class AssessmentPromptTests {
 
-    /** The expected text was captured from the inline prompt before it moved to assessment-prompt.txt. */
+    /** Protects the exact prompt text. When you change the prompt on purpose, update the expected file with it. */
     @Test
-    void sendsTheSamePromptAsBeforeTheTemplateWasExtracted() throws Exception {
+    void sendsExactlyTheExpectedPrompt() throws Exception {
         var request = new ObjectMapper().readValue(resource("/prompt/fixed-questionnaire.json"), AssessmentRequest.class);
         var questionnaire = new AssessmentQuestionnaire();
         var provider = mock(GroqAssessmentClient.class);

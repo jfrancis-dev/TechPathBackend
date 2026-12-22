@@ -1,0 +1,105 @@
+[
+  {
+    "id": "held-out-01-support",
+    "category": "clear",
+    "description": "Organized helper who dislikes testing",
+    "yearLevel": "2nd Year College",
+    "acceptableRoles": [
+      "Technical Support (BPO / SaaS Support)",
+      "IT Support Specialist / Helpdesk"
+    ],
+    "why": "Strongly likes helping customers by phone or chat (16e), is at ease helping people (5e), enjoys explaining tech (9e), and is motivated by customers (32a). Strongly dislikes checking for bugs (14a), even though organized (2e) and fond of clear tasks (7e).",
+    "optionIds": [
+      "1d", "2e", "3b", "4c", "5e", "6e", "7e", "8c", "9e", "10c",
+      "11d", "12b", "13b", "14a", "15b", "16e", "17c", "18b", "19c", "20c", "21b",
+      "22c", "23e", "24c", "25e", "26c", "27c", "28e", "29d",
+      "30a", "31d", "32a",
+      "33d", "34d", "35c", "36c", "37c"
+    ]
+  },
+  {
+    "id": "held-out-02-software",
+    "category": "clear",
+    "description": "Sociable coder who dislikes structure and testing",
+    "yearLevel": "3rd Year College",
+    "acceptableRoles": [
+      "Software Engineer (Entry-Level)"
+    ],
+    "why": "Strongly likes coding (12e), complex challenges (18e), and new programming languages (20e). Strongly dislikes visual design (13a) and dislikes creative app projects (19b), which rules out web and mobile as the best match. Dislikes checking for bugs (14b).",
+    "optionIds": [
+      "1e", "2b", "3e", "4e", "5d", "6e", "7b", "8e", "9d", "10d",
+      "11b", "12e", "13a", "14b", "15c", "16b", "17b", "18e", "19b", "20e", "21c",
+      "22e", "23b", "24e", "25d", "26c", "27e", "28c", "29a",
+      "30a", "31a", "32e",
+      "33e", "34e", "35e", "36e", "37e"
+    ]
+  },
+  {
+    "id": "held-out-03-data",
+    "category": "clear",
+    "description": "Outgoing student who loves finding patterns",
+    "yearLevel": "1st Year College",
+    "acceptableRoles": [
+      "Junior Data Analyst"
+    ],
+    "why": "Strongly likes finding patterns in data (15e), the only activity rated that high, and researches before deciding (31b). Strongly dislikes checking for bugs (14a) and network hardware (17a).",
+    "optionIds": [
+      "1e", "2b", "3d", "4e", "5d", "6d", "7b", "8d", "9e", "10e",
+      "11b", "12c", "13c", "14a", "15e", "16b", "17a", "18d", "19b", "20c", "21b",
+      "22d", "23c", "24d", "25d", "26d", "27e", "28d", "29b",
+      "30e", "31b", "32e",
+      "33d", "34e", "35d", "36d", "37d"
+    ]
+  },
+  {
+    "id": "held-out-04-network",
+    "category": "clear",
+    "description": "Structured, hands-on student who dislikes testing",
+    "yearLevel": "Fresh Graduate",
+    "acceptableRoles": [
+      "Junior Network Technician / Infrastructure Technician"
+    ],
+    "why": "Strongly likes setting up network hardware (17e), likes fixing computer or network problems (11d), and prefers field work (30c). Dislikes checking for bugs (14b), even though organized (2e) and motivated by routine (32d).",
+    "optionIds": [
+      "1d", "2e", "3c", "4c", "5c", "6e", "7e", "8d", "9b", "10c",
+      "11d", "12b", "13a", "14b", "15b", "16a", "17e", "18c", "19b", "20c", "21c",
+      "22d", "23d", "24c", "25d", "26b", "27d", "28c", "29e",
+      "30c", "31e", "32d",
+      "33d", "34d", "35d", "36e", "37d"
+    ]
+  },
+  {
+    "id": "held-out-05-security",
+    "category": "clear",
+    "description": "Very structured career shifter who wants to protect systems",
+    "yearLevel": "Career Shifter",
+    "acceptableRoles": [
+      "Cybersecurity Analyst / SOC Analyst (Entry-Level)"
+    ],
+    "why": "Investigating security incidents (21e) is the only activity rated \"strongly like\", and difficult tasks are the main motivation (32e). Strongly dislikes checking for bugs (14a), even though organized (2e) and fond of clear tasks (7e).",
+    "optionIds": [
+      "1b", "2e", "3c", "4d", "5c", "6d", "7e", "8d", "9c", "10a",
+      "11c", "12b", "13a", "14a", "15c", "16b", "17c", "18d", "19a", "20d", "21e",
+      "22d", "23e", "24d", "25b", "26b", "27e", "28e", "29d",
+      "30b", "31e", "32e",
+      "33e", "34e", "35d", "36d", "37e"
+    ]
+  },
+  {
+    "id": "held-out-06-qa",
+    "category": "clear",
+    "description": "Loves finding bugs but isn't tidy or routine-minded",
+    "yearLevel": "4th Year College",
+    "acceptableRoles": [
+      "Junior QA Tester / QA Engineer"
+    ],
+    "why": "Checking software for bugs (14e) is the only activity rated \"strongly like\". Dislikes organizing in detail (2b) and is neutral about structured tasks (7c), so the match has to come from the activity itself.",
+    "optionIds": [
+      "1d", "2b", "3c", "4d", "5c", "6d", "7c", "8c", "9c", "10d",
+      "11c", "12c", "13b", "14e", "15c", "16b", "17b", "18d", "19c", "20c", "21c",
+      "22c", "23c", "24d", "25d", "26d", "27d", "28c", "29b",
+      "30e", "31c", "32e",
+      "33d", "34d", "35d", "36e", "37d"
+    ]
+  }
+]
