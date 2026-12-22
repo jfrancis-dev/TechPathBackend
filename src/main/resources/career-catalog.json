@@ -1,0 +1,107 @@
+[
+  {
+    "title": "IT Support Specialist / Helpdesk",
+    "salaryMetro": "₱20k–30k",
+    "salaryProvince": "₱15k–25k",
+    "difficulty": "Low",
+    "demandPH": "Very High",
+    "coreSkills": [
+      "Troubleshooting",
+      "Customer Support",
+      "OS Basics"
+    ]
+  },
+  {
+    "title": "Technical Support (BPO / SaaS Support)",
+    "salaryMetro": "₱22k–35k",
+    "salaryProvince": "₱16k - ₱25k",
+    "difficulty": "Low",
+    "demandPH": "Very High",
+    "coreSkills": [
+      "Communication",
+      "Problem Solving",
+      "Product Support"
+    ]
+  },
+  {
+    "title": "Junior Web Developer",
+    "salaryMetro": "₱25k–40k",
+    "salaryProvince": "₱18k - ₱28k",
+    "difficulty": "Medium",
+    "demandPH": "Very High",
+    "coreSkills": [
+      "HTML",
+      "JavaScript",
+      "React"
+    ]
+  },
+  {
+    "title": "Software Engineer (Entry-Level)",
+    "salaryMetro": "₱30k–45k",
+    "salaryProvince": "₱20k - ₱30k",
+    "difficulty": "High",
+    "demandPH": "High",
+    "coreSkills": [
+      "Java",
+      "Python",
+      "Databases"
+    ]
+  },
+  {
+    "title": "Junior QA Tester / QA Engineer",
+    "salaryMetro": "₱22k–32k",
+    "salaryProvince": "₱16k - ₱24k",
+    "difficulty": "Low",
+    "demandPH": "High",
+    "coreSkills": [
+      "Testing",
+      "Attention to Detail"
+    ]
+  },
+  {
+    "title": "Junior Data Analyst",
+    "salaryMetro": "₱25k–38k",
+    "salaryProvince": "₱18k - ₱26k",
+    "difficulty": "Medium",
+    "demandPH": "High",
+    "coreSkills": [
+      "Excel",
+      "SQL",
+      "Analytics"
+    ]
+  },
+  {
+    "title": "Junior Network Technician / Infrastructure Technician",
+    "salaryMetro": "₱20k–30k",
+    "salaryProvince": "₱15k - ₱22k",
+    "difficulty": "Medium",
+    "demandPH": "Medium",
+    "coreSkills": [
+      "Networking",
+      "Hardware"
+    ]
+  },
+  {
+    "title": "Junior Mobile Developer",
+    "salaryMetro": "₱25k–40k",
+    "salaryProvince": "₱18k - ₱28k",
+    "difficulty": "High",
+    "demandPH": "High",
+    "coreSkills": [
+      "Android/iOS",
+      "APIs"
+    ]
+  },
+  {
+    "title": "Cybersecurity Analyst / SOC Analyst (Entry-Level)",
+    "salaryMetro": "₱30k–50k",
+    "salaryProvince": "₱22k - ₱35k",
+    "difficulty": "High",
+    "demandPH": "Very High",
+    "coreSkills": [
+      "Security",
+      "Linux",
+      "Monitoring"
+    ]
+  }
+]

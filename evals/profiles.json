@@ -1,0 +1,366 @@
+[
+  {
+    "id": "clear-01-helpdesk",
+    "category": "clear",
+    "description": "Fixes computers and helps people in person",
+    "yearLevel": "3rd Year College",
+    "acceptableRoles": [
+      "IT Support Specialist / Helpdesk",
+      "Technical Support (BPO / SaaS Support)"
+    ],
+    "why": "Strongly likes fixing computer problems (11e) and helping customers (16e), is at ease helping people (5e), and is motivated by helping customers directly (32a). Dislikes coding (12a).",
+    "optionIds": [
+      "1d", "2c", "3c", "4c", "5e", "6d", "7d", "8d", "9e", "10e",
+      "11e", "12a", "13a", "14c", "15b", "16e", "17c", "18c", "19a", "20b", "21c",
+      "22c", "23e", "24c", "25d", "26b", "27d", "28e", "29d",
+      "30a", "31a", "32a",
+      "33d", "34d", "35d", "36d", "37d"
+    ]
+  },
+  {
+    "id": "clear-02-tech-support",
+    "category": "clear",
+    "description": "Loves explaining products over calls and chat",
+    "yearLevel": "Career Shifter",
+    "acceptableRoles": [
+      "Technical Support (BPO / SaaS Support)",
+      "IT Support Specialist / Helpdesk"
+    ],
+    "why": "Strongly likes solving customer problems by phone or chat (16e), explaining tech to non-experts (9e), and long discussions (10e), and is motivated by customers (32a). Dislikes network hardware (17a). Unsure about fixing computers (11c), so technical support is the closer of the two support roles.",
+    "optionIds": [
+      "1e", "2c", "3d", "4c", "5e", "6e", "7c", "8d", "9e", "10e",
+      "11c", "12a", "13b", "14b", "15b", "16e", "17a", "18b", "19b", "20b", "21a",
+      "22d", "23d", "24d", "25e", "26b", "27c", "28d", "29c",
+      "30a", "31a", "32a",
+      "33d", "34d", "35d", "36d", "37e"
+    ]
+  },
+  {
+    "id": "clear-03-web",
+    "category": "clear",
+    "description": "Enjoys coding and designing the look of websites",
+    "yearLevel": "2nd Year College",
+    "acceptableRoles": [
+      "Junior Web Developer",
+      "Junior Mobile Developer"
+    ],
+    "why": "Strongly likes designing websites or apps (13e), likes coding (12d), wants a creative setting (30d, 26e), and is motivated by building new things (32b). No question separates web from mobile, so both fit.",
+    "optionIds": [
+      "1d", "2c", "3c", "4e", "5c", "6c", "7c", "8d", "9c", "10c",
+      "11a", "12d", "13e", "14c", "15b", "16b", "17a", "18c", "19d", "20d", "21a",
+      "22c", "23c", "24c", "25d", "26e", "27d", "28c", "29b",
+      "30d", "31c", "32b",
+      "33e", "34d", "35e", "36e", "37d"
+    ]
+  },
+  {
+    "id": "clear-04-mobile",
+    "category": "clear",
+    "description": "Wants to build creative apps",
+    "yearLevel": "3rd Year College",
+    "acceptableRoles": [
+      "Junior Mobile Developer",
+      "Junior Web Developer"
+    ],
+    "why": "Strongly likes coding apps (12e) and creative game or app projects (19e), likes app design (13d), and is motivated by building new things (32b). No question separates mobile from web, so both fit.",
+    "optionIds": [
+      "1c", "2c", "3d", "4e", "5b", "6d", "7b", "8e", "9c", "10b",
+      "11a", "12e", "13d", "14c", "15b", "16a", "17a", "18d", "19e", "20e", "21a",
+      "22d", "23b", "24d", "25c", "26c", "27e", "28c", "29a",
+      "30e", "31c", "32b",
+      "33e", "34e", "35e", "36e", "37e"
+    ]
+  },
+  {
+    "id": "clear-05-software-logic",
+    "category": "clear",
+    "description": "Independent coder who loves hard logic, not design",
+    "yearLevel": "4th Year College",
+    "acceptableRoles": [
+      "Software Engineer (Entry-Level)"
+    ],
+    "why": "Strongly likes coding (12e), complex puzzles (18e), and learning programming languages (20e). Works through logic independently (31e). Strongly dislikes visual design (13a), which rules out web and mobile as the best match.",
+    "optionIds": [
+      "1b", "2d", "3c", "4e", "5b", "6d", "7d", "8e", "9c", "10a",
+      "11b", "12e", "13a", "14c", "15c", "16a", "17a", "18e", "19b", "20e", "21b",
+      "22d", "23d", "24d", "25b", "26b", "27e", "28b", "29a",
+      "30b", "31e", "32e",
+      "33e", "34e", "35e", "36e", "37e"
+    ]
+  },
+  {
+    "id": "clear-06-software-team",
+    "category": "clear",
+    "description": "Team-minded coder who wants to build systems",
+    "yearLevel": "Fresh Graduate",
+    "acceptableRoles": [
+      "Software Engineer (Entry-Level)"
+    ],
+    "why": "Strongly likes coding (12e), complex challenges (18e), and new programming languages (20e), and is motivated by building something new (32b). Dislikes visual design (13b), hardware (17b), and customer support (16b).",
+    "optionIds": [
+      "1d", "2d", "3d", "4e", "5c", "6d", "7c", "8e", "9d", "10c",
+      "11c", "12e", "13b", "14d", "15c", "16b", "17b", "18e", "19c", "20e", "21b",
+      "22d", "23d", "24e", "25d", "26c", "27e", "28c", "29b",
+      "30a", "31a", "32b",
+      "33e", "34e", "35d", "36e", "37e"
+    ]
+  },
+  {
+    "id": "clear-07-qa",
+    "category": "clear",
+    "description": "Detail-focused student who likes finding bugs",
+    "yearLevel": "3rd Year College",
+    "acceptableRoles": [
+      "Junior QA Tester / QA Engineer"
+    ],
+    "why": "Strongly likes checking software for bugs (14e), organizing in detail (2e), and structured tasks (7e), and is motivated by a reliable routine (32d). Coding itself is only \"not sure\" (12c).",
+    "optionIds": [
+      "1c", "2e", "3b", "4c", "5c", "6c", "7e", "8c", "9c", "10b",
+      "11b", "12c", "13b", "14e", "15c", "16b", "17a", "18d", "19b", "20c", "21b",
+      "22c", "23e", "24c", "25c", "26c", "27a", "28c", "29d",
+      "30b", "31e", "32d",
+      "33d", "34e", "35d", "36d", "37d"
+    ]
+  },
+  {
+    "id": "clear-08-data",
+    "category": "clear",
+    "description": "Quiet analyst who looks for patterns",
+    "yearLevel": "2nd Year College",
+    "acceptableRoles": [
+      "Junior Data Analyst"
+    ],
+    "why": "Strongly likes finding patterns in data (15e), researches and analyzes before deciding (31b), and prefers a quiet, steady setting (30b). Dislikes hardware (17a), customer calls (16a), and creative projects (19a).",
+    "optionIds": [
+      "1b", "2e", "3c", "4d", "5c", "6c", "7d", "8d", "9d", "10b",
+      "11a", "12c", "13b", "14c", "15e", "16a", "17a", "18d", "19a", "20c", "21b",
+      "22d", "23d", "24d", "25c", "26b", "27d", "28c", "29c",
+      "30b", "31b", "32e",
+      "33d", "34d", "35d", "36e", "37d"
+    ]
+  },
+  {
+    "id": "clear-09-data-shifter",
+    "category": "clear",
+    "description": "Career shifter who explains insights to others",
+    "yearLevel": "Career Shifter",
+    "acceptableRoles": [
+      "Junior Data Analyst"
+    ],
+    "why": "Strongly likes analyzing data (15e), researches before deciding (31b), and enjoys explaining technical things (9e). Dislikes coding (12b) and network hardware (17a).",
+    "optionIds": [
+      "1d", "2d", "3d", "4d", "5c", "6d", "7d", "8d", "9e", "10d",
+      "11b", "12b", "13c", "14d", "15e", "16c", "17a", "18d", "19b", "20c", "21a",
+      "22c", "23e", "24d", "25d", "26c", "27e", "28c", "29c",
+      "30b", "31b", "32e",
+      "33e", "34d", "35d", "36d", "37d"
+    ]
+  },
+  {
+    "id": "clear-10-network",
+    "category": "clear",
+    "description": "Hands-on student who likes routers and cabling",
+    "yearLevel": "1st Year College",
+    "acceptableRoles": [
+      "Junior Network Technician / Infrastructure Technician"
+    ],
+    "why": "Strongly likes setting up network hardware (17e) and fixing computer or network problems (11e), and prefers a field environment (30c). Dislikes coding (12a) and customer calls (16b), so support roles fit less well.",
+    "optionIds": [
+      "1c", "2d", "3b", "4c", "5c", "6d", "7d", "8c", "9b", "10b",
+      "11e", "12a", "13a", "14c", "15b", "16b", "17e", "18c", "19a", "20b", "21c",
+      "22c", "23e", "24c", "25c", "26b", "27d", "28c", "29c",
+      "30c", "31c", "32d",
+      "33d", "34e", "35c", "36d", "37d"
+    ]
+  },
+  {
+    "id": "clear-11-security",
+    "category": "clear",
+    "description": "Investigator who wants to protect systems",
+    "yearLevel": "4th Year College",
+    "acceptableRoles": [
+      "Cybersecurity Analyst / SOC Analyst (Entry-Level)"
+    ],
+    "why": "Strongly likes investigating security incidents (21e) and technical challenges (18e), researches before deciding (31b), and is motivated by difficult tasks (32e). No other technical activity is rated as high as these two.",
+    "optionIds": [
+      "1c", "2d", "3c", "4e", "5c", "6e", "7d", "8e", "9c", "10b",
+      "11d", "12c", "13a", "14c", "15d", "16a", "17c", "18e", "19a", "20d", "21e",
+      "22d", "23d", "24e", "25c", "26b", "27e", "28d", "29c",
+      "30b", "31b", "32e",
+      "33e", "34e", "35e", "36e", "37e"
+    ]
+  },
+  {
+    "id": "clear-12-security-beginner",
+    "category": "clear",
+    "description": "Beginner whose one strong interest is security",
+    "yearLevel": "Incoming Student (Senior High/Freshman)",
+    "acceptableRoles": [
+      "Cybersecurity Analyst / SOC Analyst (Entry-Level)"
+    ],
+    "why": "Investigating security incidents (21e) is the only activity rated \"strongly like\". Also likes technical puzzles (18d) and checking software for bugs (14d), and is motivated by difficult tasks (32e).",
+    "optionIds": [
+      "1c", "2c", "3c", "4d", "5c", "6c", "7d", "8e", "9c", "10c",
+      "11c", "12b", "13b", "14d", "15c", "16b", "17c", "18d", "19b", "20c", "21e",
+      "22c", "23d", "24d", "25c", "26c", "27e", "28d", "29d",
+      "30e", "31b", "32e",
+      "33e", "34d", "35c", "36d", "37e"
+    ]
+  },
+  {
+    "id": "mixed-01-code-and-people",
+    "category": "mixed",
+    "description": "Equally drawn to coding and customer support",
+    "yearLevel": "3rd Year College",
+    "optionIds": [
+      "1e", "2d", "3d", "4d", "5e", "6d", "7c", "8e", "9e", "10e",
+      "11c", "12e", "13c", "14c", "15c", "16e", "17c", "18d", "19c", "20d", "21c",
+      "22c", "23c", "24d", "25e", "26d", "27d", "28d", "29c",
+      "30e", "31a", "32b",
+      "33d", "34d", "35d", "36d", "37e"
+    ]
+  },
+  {
+    "id": "mixed-02-data-and-security",
+    "category": "mixed",
+    "description": "Equally drawn to data analysis and security",
+    "yearLevel": "4th Year College",
+    "optionIds": [
+      "1c", "2d", "3c", "4e", "5c", "6d", "7d", "8e", "9c", "10b",
+      "11c", "12c", "13c", "14c", "15e", "16a", "17c", "18d", "19b", "20d", "21e",
+      "22d", "23d", "24e", "25c", "26c", "27e", "28c", "29c",
+      "30b", "31b", "32e",
+      "33e", "34e", "35d", "36e", "37d"
+    ]
+  },
+  {
+    "id": "mixed-03-design-and-testing",
+    "category": "mixed",
+    "description": "Likes creative design and careful bug checking",
+    "yearLevel": "2nd Year College",
+    "optionIds": [
+      "1d", "2e", "3d", "4d", "5d", "6c", "7d", "8d", "9d", "10c",
+      "11b", "12c", "13e", "14e", "15c", "16b", "17a", "18c", "19e", "20c", "21b",
+      "22c", "23d", "24d", "25e", "26e", "27d", "28d", "29c",
+      "30d", "31a", "32b",
+      "33d", "34d", "35d", "36d", "37d"
+    ]
+  },
+  {
+    "id": "mixed-04-network-and-code",
+    "category": "mixed",
+    "description": "Likes both network hardware and writing code",
+    "yearLevel": "1st Year College",
+    "optionIds": [
+      "1c", "2c", "3c", "4e", "5c", "6c", "7d", "8d", "9c", "10c",
+      "11e", "12e", "13b", "14c", "15b", "16b", "17e", "18d", "19c", "20d", "21c",
+      "22d", "23d", "24e", "25c", "26c", "27e", "28c", "29c",
+      "30e", "31c", "32e",
+      "33e", "34e", "35d", "36e", "37e"
+    ]
+  },
+  {
+    "id": "mixed-05-support-and-data",
+    "category": "mixed",
+    "description": "Likes helping customers and analyzing data",
+    "yearLevel": "Career Shifter",
+    "optionIds": [
+      "1e", "2d", "3d", "4c", "5e", "6d", "7d", "8d", "9e", "10d",
+      "11c", "12b", "13b", "14c", "15e", "16e", "17b", "18d", "19b", "20c", "21b",
+      "22c", "23e", "24d", "25e", "26c", "27d", "28e", "29c",
+      "30a", "31b", "32a",
+      "33d", "34d", "35c", "36d", "37d"
+    ]
+  },
+  {
+    "id": "mixed-06-broad",
+    "category": "mixed",
+    "description": "Likes almost every technical activity about equally",
+    "yearLevel": "Fresh Graduate",
+    "optionIds": [
+      "1d", "2d", "3d", "4d", "5d", "6d", "7d", "8d", "9d", "10d",
+      "11d", "12d", "13d", "14d", "15d", "16d", "17d", "18d", "19d", "20d", "21d",
+      "22d", "23d", "24d", "25d", "26d", "27d", "28d", "29d",
+      "30e", "31a", "32e",
+      "33d", "34d", "35d", "36d", "37d"
+    ]
+  },
+  {
+    "id": "neutral-01-all-neutral",
+    "category": "neutral-or-contradictory",
+    "description": "Neutral on every rated question",
+    "yearLevel": "Incoming Student (Senior High/Freshman)",
+    "optionIds": [
+      "1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "10c",
+      "11c", "12c", "13c", "14c", "15c", "16c", "17c", "18c", "19c", "20c", "21c",
+      "22c", "23c", "24c", "25c", "26c", "27c", "28c", "29c",
+      "30e", "31b", "32a",
+      "33c", "34c", "35c", "36c", "37c"
+    ]
+  },
+  {
+    "id": "neutral-02-likes-everything",
+    "category": "neutral-or-contradictory",
+    "description": "Gives the highest rating to every rated question",
+    "yearLevel": "1st Year College",
+    "optionIds": [
+      "1e", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e",
+      "11e", "12e", "13e", "14e", "15e", "16e", "17e", "18e", "19e", "20e", "21e",
+      "22e", "23e", "24e", "25e", "26e", "27e", "28e", "29e",
+      "30e", "31a", "32b",
+      "33e", "34e", "35e", "36e", "37e"
+    ]
+  },
+  {
+    "id": "neutral-03-dislikes-everything",
+    "category": "neutral-or-contradictory",
+    "description": "Gives the lowest rating to every rated question",
+    "yearLevel": "Fresh Graduate",
+    "optionIds": [
+      "1a", "2a", "3a", "4a", "5a", "6a", "7a", "8a", "9a", "10a",
+      "11a", "12a", "13a", "14a", "15a", "16a", "17a", "18a", "19a", "20a", "21a",
+      "22a", "23a", "24a", "25a", "26a", "27a", "28a", "29a",
+      "30b", "31d", "32d",
+      "33a", "34a", "35a", "36a", "37a"
+    ]
+  },
+  {
+    "id": "contradictory-01-coder-avoids-learning",
+    "category": "neutral-or-contradictory",
+    "description": "Loves coding but avoids puzzles and learning",
+    "yearLevel": "2nd Year College",
+    "optionIds": [
+      "1c", "2c", "3c", "4a", "5c", "6c", "7e", "8c", "9b", "10c",
+      "11c", "12e", "13c", "14c", "15c", "16c", "17c", "18a", "19c", "20a", "21c",
+      "22d", "23e", "24d", "25c", "26c", "27c", "28a", "29e",
+      "30b", "31d", "32b",
+      "33a", "34b", "35a", "36a", "37b"
+    ]
+  },
+  {
+    "id": "contradictory-02-support-avoids-people",
+    "category": "neutral-or-contradictory",
+    "description": "Loves customer calls but dislikes helping people",
+    "yearLevel": "Career Shifter",
+    "optionIds": [
+      "1a", "2c", "3c", "4b", "5a", "6b", "7c", "8d", "9a", "10a",
+      "11c", "12b", "13b", "14c", "15c", "16e", "17b", "18c", "19b", "20c", "21b",
+      "22d", "23c", "24c", "25a", "26b", "27c", "28a", "29d",
+      "30b", "31e", "32a",
+      "33c", "34c", "35c", "36d", "37c"
+    ]
+  },
+  {
+    "id": "contradictory-03-routine-and-chaos",
+    "category": "neutral-or-contradictory",
+    "description": "Wants strict routine but picks fast change and trial and error",
+    "yearLevel": "4th Year College",
+    "optionIds": [
+      "1c", "2e", "3c", "4c", "5b", "6a", "7e", "8c", "9c", "10c",
+      "11c", "12c", "13c", "14c", "15c", "16c", "17c", "18c", "19c", "20c", "21c",
+      "22d", "23e", "24d", "25c", "26e", "27c", "28c", "29e",
+      "30a", "31c", "32d",
+      "33c", "34b", "35d", "36c", "37b"
+    ]
+  }
+]
